@@ -1,6 +1,6 @@
 export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/seo";
 import { getPublishedJobs, getPublishedPosts } from "@/lib/content";
 
 
@@ -29,10 +29,8 @@ function validDate(value?: string): Date | undefined {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = siteConfig.url.replace(/\/$/, "");
-
   const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${base}${route.path}`,
+    url: absoluteUrl(route.path),
     ...(validDate(route.lastModified)
       ? { lastModified: validDate(route.lastModified) }
       : {}),
@@ -48,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const job of jobs) {
     if (!job.slug) continue;
 
-    const url = `${base}/careers/${job.slug}`;
+    const url = absoluteUrl(`/careers/${job.slug}`);
     if (addedUrls.has(url)) continue;
 
     const lastModified = validDate(job.updatedAt || job.datePosted);
@@ -64,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const post of posts) {
     if (!post.slug) continue;
 
-    const url = `${base}/blog/${post.slug}`;
+    const url = absoluteUrl(`/blog/${post.slug}`);
     if (addedUrls.has(url)) continue;
 
     const lastModified = validDate(post.updatedAt || post.date);

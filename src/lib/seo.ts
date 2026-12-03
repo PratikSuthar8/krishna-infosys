@@ -1,10 +1,33 @@
+function normalizeSiteUrl(value: string): string {
+  const url = new URL(value);
+
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash ||
+    url.username ||
+    url.password
+  ) {
+    throw new Error(
+      "NEXT_PUBLIC_SITE_URL must be a valid HTTP or HTTPS origin."
+    );
+  }
+
+  return url.origin;
+}
+
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "https://www.krishnainfosys.com";
+
 export const siteConfig = {
   name: "Krishna Infosys",
   legalName: "Krishna Infosys",
   tagline: "CCTV, Fire Alarm & ELV Systems in Ahmedabad",
   description:
     "CCTV, access control, fire alarm, EPABX, networking and automation systems in Ahmedabad. Design, installation, commissioning and AMC from Krishna Infosys.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.krishnainfosys.com",
+  url: normalizeSiteUrl(configuredSiteUrl),
   ogImage: "/og-default.png",
   locale: "en_IN",
   phone: "+917940304848",
@@ -30,7 +53,7 @@ export type PageSeo = {
 
 export function absoluteUrl(path: string) {
   if (/^https?:\/\//i.test(path)) return path;
-  const base = siteConfig.url.replace(/\/$/, "");
+  const base = siteConfig.url;
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;
 }

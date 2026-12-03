@@ -1,8 +1,7 @@
 import { contact } from "@/lib/contact";
+import { absoluteUrl, siteConfig } from "@/lib/seo";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.krishnainfosys.com";
+const siteUrl = siteConfig.url;
 
 /**
  * One linked graph for the whole site: Organization + LocalBusiness + WebSite.
@@ -200,11 +199,7 @@ export function articleSchema(post: {
   image?: string;
   slug: string;
 }) {
-  const image = post.image
-    ? post.image.startsWith("http")
-      ? post.image
-      : `${siteUrl}${post.image.startsWith("/") ? "" : "/"}${post.image}`
-    : `${siteUrl}/og-default.png`;
+  const image = absoluteUrl(post.image || siteConfig.ogImage);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -229,8 +224,6 @@ export function serviceSchema(opts: {
   path: string;
   areaServed?: string;
 }) {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.krishnainfosys.com";
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -245,15 +238,13 @@ export function serviceSchema(opts: {
       "@type": "City",
       name: opts.areaServed || "Ahmedabad",
     },
-    url: `${siteUrl}${opts.path.startsWith("/") ? opts.path : `/${opts.path}`}`,
+    url: absoluteUrl(opts.path),
   };
 }
 
 export function breadcrumbSchema(
   items: { name: string; path: string }[],
 ) {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://www.krishnainfosys.com";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -261,7 +252,7 @@ export function breadcrumbSchema(
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${siteUrl}${item.path.startsWith("/") ? item.path : `/${item.path}`}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }
