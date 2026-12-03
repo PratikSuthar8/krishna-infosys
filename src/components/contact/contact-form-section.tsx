@@ -1,11 +1,9 @@
 "use client";
 
-import { trackEvent } from "@/lib/analytics";
-
 import { useEffect, useRef, useState, FormEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { contact } from "@/lib/contact";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,12 +18,11 @@ const interests = [
   "General enquiry",
 ];
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "draft";
 
 export function ContactFormSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: "",
     organisation: "",
@@ -55,42 +52,20 @@ export function ContactFormSection() {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   };
 
-  const onSubmit = async (e: FormEvent) => {
+  const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setStatus("loading");
-    setError("");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          company_website:
-            (
-              (e.currentTarget as HTMLFormElement).elements.namedItem(
-                "company_website",
-              ) as HTMLInputElement | null
-            )?.value || "",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        throw new Error(data.error || "Something went wrong. Please try again.");
-      }
-      setStatus("success");
-      trackEvent("submit_brief", { method: "contact_form" });
-      setForm({
-        name: "",
-        organisation: "",
-        email: "",
-        phone: "",
-        interest: interests[0],
-        message: "",
-      });
-    } catch (err) {
-      setStatus("error");
-      setError(err instanceof Error ? err.message : "Submission failed.");
-    }
+    const body = [
+      `Name: ${form.name}`,
+      `Organisation: ${form.organisation}`,
+      `Email: ${form.email}`,
+      `Phone: ${form.phone}`,
+      `Interest: ${form.interest}`,
+      "",
+      form.message,
+    ].join("\n");
+    const subject = encodeURIComponent(`Project enquiry: ${form.interest}`);
+    window.location.href = `mailto:${contact.email.general}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    setStatus("draft");
   };
 
   const field =
@@ -135,35 +110,23 @@ export function ContactFormSection() {
           </div>
 
           <div className="cf-block border border-black/10 bg-white p-6 sm:p-8">
-            {status === "success" ? (
+            {status === "draft" ? (
               <div className="flex flex-col items-start gap-4 py-8">
-                <CheckCircle2 className="text-[#f56616]" size={32} />
-                <h3 className="text-xl font-semibold tracking-[-0.03em]">Brief received</h3>
+                <Mail className="text-[#f56616]" size={32} />
+                <h3 className="text-xl font-semibold tracking-[-0.03em]">Email draft prepared</h3>
                 <p className="max-w-105 text-[15px] leading-7 text-black/50">
-                  Thank you. Our team will review and get back to you shortly.
-                  For urgent matters, call {contact.phone.display}.
+                  Send the draft from your email app to complete your enquiry. Nothing has been submitted automatically. If your email app does not open, email {contact.email.general} or call {contact.phone.display}.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
                   className="mt-2 text-[13px] font-semibold text-[#f56616] hover:text-[#171717]"
                 >
-                  Send another message
+                  Return to your brief
                 </button>
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-4">
-                {/* honeypot — leave empty; bots fill it */}
-                <div className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
-                  <label htmlFor="company_website">Company website</label>
-                  <input
-                    id="company_website"
-                    name="company_website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-                </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block">
@@ -261,29 +224,12 @@ export function ContactFormSection() {
                   />
                 </label>
 
-                {status === "error" && (
-                  <p className="text-sm text-red-600">{error}</p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#171717] px-7 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#f56616] disabled:opacity-60"
-                >
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 size={15} className="animate-spin" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Submit brief
-                      <ArrowUpRight
-                        size={15}
-                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                      />
-                    </>
-                  )}
+                <p className="text-sm leading-6 text-black/55">
+                  This opens your email app with a prepared message. Review and send it to complete your enquiry.
+                </p>
+                <button type="submit" className="group inline-flex items-center gap-2.5 rounded-full bg-[#171717] px-7 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#f56616]">
+                  Prepare email enquiry
+                  <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </button>
               </form>
             )}

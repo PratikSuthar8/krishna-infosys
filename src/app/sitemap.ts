@@ -2,8 +2,6 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/seo";
 import { getPublishedJobs, getPublishedPosts } from "@/lib/content";
 
-// Refresh the sitemap hourly. Admin content updates can also trigger revalidation.
-export const revalidate = 3600;
 
 const staticRoutes: { path: string; lastModified?: string }[] = [
   { path: "/", lastModified: "2026-11-25" },

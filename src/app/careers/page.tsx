@@ -8,7 +8,6 @@ import { CareersWhySection } from "@/components/careers/careers-why-section";
 import { CareersCtaSection } from "@/components/careers/careers-cta-section";
 import { getPublishedJobs } from "@/lib/content";
 
-export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
   title: "Careers at Krishna Infosys | Jobs in Ahmedabad",

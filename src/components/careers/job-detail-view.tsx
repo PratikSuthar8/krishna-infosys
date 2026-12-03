@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -13,7 +12,6 @@ import {
 } from "lucide-react";
 import type { Job } from "@/lib/jobs";
 import { contact, mailTo } from "@/lib/contact";
-import { JobApplyForm } from "@/components/careers/job-apply-form";
 
 type Company = {
   name: string;
@@ -33,7 +31,7 @@ export function JobDetailView({
   job: Job;
   company: Company;
 }) {
-  const [applyOpen, setApplyOpen] = useState(false);
+  const applyHref = `mailto:${contact.email.hr}?subject=${encodeURIComponent(`Application: ${job.role}`)}&body=${encodeURIComponent("Hello Krishna Infosys HR,\n\nI am interested in this position. Please find my resume attached.\n\nName: \nPhone: \nExperience: \n")}`;
 
   return (
     <section className="bg-[#f3f1ec] pt-[88px] text-[#171717]">
@@ -110,17 +108,15 @@ export function JobDetailView({
             </div>
 
             <div className="mt-12 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setApplyOpen(true)}
+              <a href={applyHref}
                 className="group inline-flex items-center gap-2.5 rounded-full bg-[#f56616] px-7 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#171717]"
               >
-                Apply for this role
+                Apply by email
                 <ArrowUpRight
                   size={15}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </button>
+              </a>
               <Link
                 href="/careers"
                 className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3.5 text-[13px] font-semibold text-black/70 transition-colors hover:border-black/30"
@@ -172,17 +168,14 @@ export function JobDetailView({
                 Apply
               </p>
               <p className="mt-3 text-sm leading-6 text-white/55">
-                Submit your details and resume through the form. Optional: email HR
-                directly.
+                Email HR with your details and attach your resume manually before sending.
               </p>
-              <button
-                type="button"
-                onClick={() => setApplyOpen(true)}
+              <a href={applyHref}
                 className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#f56616] px-5 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#171717]"
               >
-                Apply now
+                Email your application
                 <ArrowUpRight size={14} />
-              </button>
+              </a>
               <div className="mt-5 space-y-3 border-t border-white/10 pt-5 text-[13px] text-white/55">
                 <a
                   href={mailTo("hr")}
@@ -203,13 +196,6 @@ export function JobDetailView({
           </aside>
         </div>
       </div>
-
-      <JobApplyForm
-        jobSlug={job.slug}
-        jobRole={job.role}
-        open={applyOpen}
-        onClose={() => setApplyOpen(false)}
-      />
     </section>
   );
 }

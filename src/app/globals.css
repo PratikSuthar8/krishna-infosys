@@ -249,7 +249,7 @@ button {
 }
 
 
-/* Public article typography for TipTap HTML (moved from app/blog/[slug]/page.tsx) */
+/* Public article typography */
 .blog-article-body h1 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;

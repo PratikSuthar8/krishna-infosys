@@ -11,8 +11,8 @@ import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 type Props = { params: Promise<{ slug: string }> };
 
 // Pages are generated once, cached, and refreshed hourly (or immediately when
-// a post is saved in the admin console via revalidatePath).
-export const revalidate = 3600;
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = await getPublishedPosts();

@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Krishna Infosys — static frontend
 
-## Getting Started
+Next.js App Router, React, TypeScript, Tailwind CSS, GSAP, Framer Motion and Lenis. No application backend, MongoDB, admin panel, authentication, API routes or server-side email.
 
-First, run the development server:
+## Development
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run build
+npm run typecheck
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Deploy the generated `out/` directory to static hosting; no Node.js server is required after the build. Configure the host to serve clean URLs (for example `/about` maps to `/about.html`) and `404.html`. Dependency installation and production build were not verified in the review environment; the offline package cache was incomplete. Build requires dependencies and access to Google Fonts (Next font compilation). Set public optional variables using `.env.example` before building. Configure HTTPS and security response headers on the hosting platform; Next.js runtime headers are not available with static export.
 
-## Learn More
+## Content
 
-To learn more about Next.js, take a look at the following resources:
+- `src/data/blog-posts.json`: bundled blog articles.
+- `src/data/jobs.json`: bundled jobs and company details. Review job availability before publishing.
+- `src/lib/contact.ts`: business contact details.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Changes to content require a rebuild and redeployment. Contact forms prepare an email draft; applications open an HR email draft and applicants attach CVs manually. Visitors must actually send email in their own email app. There is no storage of enquiries or applications. Optional external analytics/chat integrations are disabled unless public environment values are set. Review consent configuration before enabling them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This copy contains only the bundled content from the uploaded archive, not live database records. Back up and export any live CMS/CRM/recruitment data before decommissioning the old backend. The original archive is unchanged.

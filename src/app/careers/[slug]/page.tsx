@@ -9,9 +9,8 @@ import { breadcrumbSchema, jobPostingSchema } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Same source as the careers list and sitemap (MongoDB, JSON fallback), so a
-// job added in the admin console gets a working page. Cached, refreshed hourly.
-export const revalidate = 3600;
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const jobs = await getPublishedJobs();
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${job.role} Jobs in Ahmedabad`,
     description:
       job.summary ||
-      `${job.role} opening at Krishna Infosys, Ahmedabad. Apply online.`,
+      `${job.role} opening at Krishna Infosys, Ahmedabad. Apply by email.`,
     path: `/careers/${job.slug}`,
   });
 }

@@ -1,7 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { CookieBanner } from "@/components/cookies/cookie-banner";
 import { SiteChrome } from "@/components/layout/site-chrome";
