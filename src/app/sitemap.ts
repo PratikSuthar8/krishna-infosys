@@ -1,79 +1,124 @@
-export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 import { getPublishedJobs, getPublishedPosts } from "@/lib/content";
 
+export const dynamic = "force-static";
 
-const staticRoutes: { path: string; lastModified?: string }[] = [
-  { path: "/", lastModified: "2026-11-25" },
-  { path: "/about", lastModified: "2026-11-25" },
-  { path: "/solutions", lastModified: "2026-11-25" },
-  { path: "/solutions/security-access", lastModified: "2026-11-25" },
-  { path: "/solutions/communication", lastModified: "2026-11-25" },
-  { path: "/solutions/audio-visual", lastModified: "2026-11-25" },
-  { path: "/solutions/networking-data", lastModified: "2026-11-25" },
-  { path: "/solutions/automation-safety", lastModified: "2026-11-25" },
-  { path: "/industries", lastModified: "2026-11-25" },
-  { path: "/projects", lastModified: "2026-11-05" },
-  { path: "/amc-support", lastModified: "2026-11-05" },
-  { path: "/contact", lastModified: "2026-11-05" },
-  { path: "/careers", lastModified: "2026-11-05" },
-  { path: "/blog", lastModified: "2026-11-25" },
+type StaticRoute = {
+	path: string;
+	lastModified?: string;
+};
+
+/* *
+ * Include only canonical pages intended for search discovery.
+ *
+ * lastModified must represent a verified, significant content
+ * update in YYYY-MM-DD format.
+ *
+ * Do not use the current build date or an unrelated Git commit date.
+ * Omit lastModified when a reliable date is unavailable.
+ */
+const staticRoutes: StaticRoute[] = [
+	{ path: "/" },
+	{ path: "/about" },
+	{ path: "/solutions" },
+	{ path: "/solutions/security-access" },
+	{ path: "/solutions/communication" },
+	{ path: "/solutions/audio-visual" },
+	{ path: "/solutions/networking-data" },
+	{ path: "/solutions/automation-safety" },
+	{ path: "/industries" },
+	{ path: "/projects" },
+	{ path: "/amc-support" },
+	{ path: "/contact" },
+	{ path: "/careers" },
+	{ path: "/blog", lastModified: "2026-12-03" },
 ];
 
+/*  *
+ * Validate a real calendar date in YYYY-MM-DD format.
+ * Reject malformed, impossible and future dates.
+ */
 function validDate(value?: string): Date | undefined {
-  if (!value) return undefined;
+	if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+		return undefined;
+	}
 
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? undefined : date;
+	const date = new Date(`${value}T00:00:00.000Z`);
+
+	if (Number.isNaN(date.getTime())) {
+		return undefined;
+	}
+
+	if (date.toISOString().slice(0, 10) !== value) {
+		return undefined;
+	}
+
+	if (date.getTime() > Date.now()) {
+		return undefined;
+	}
+
+	return date;
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: absoluteUrl(route.path),
-    ...(validDate(route.lastModified)
-      ? { lastModified: validDate(route.lastModified) }
-      : {}),
-  }));
+/* *
+ * Select the latest independently validated content date.
+ */
+function latestKnownDate(...values: (string | undefined)[]): Date | undefined {
+	let latest: Date | undefined;
 
-  const [jobs, posts] = await Promise.all([
-    getPublishedJobs(),
-    getPublishedPosts(),
-  ]);
+	for (const value of values) {
+		const date = validDate(value);
 
-  const addedUrls = new Set(entries.map((entry) => entry.url));
+		if (date && (!latest || date.getTime() > latest.getTime())) {
+			latest = date;
+		}
+	}
 
-  for (const job of jobs) {
-    if (!job.slug) continue;
+	return latest;
+}
 
-    const url = absoluteUrl(`/careers/${job.slug}`);
-    if (addedUrls.has(url)) continue;
+export default function sitemap(): MetadataRoute.Sitemap {
+	const entries: MetadataRoute.Sitemap = [];
+	const addedUrls = new Set<string>();
 
-    const lastModified = validDate(job.updatedAt || job.datePosted);
+	function addEntry(path: string, lastModified?: Date) {
+		const url = absoluteUrl(path);
 
-    entries.push({
-      url,
-      ...(lastModified ? { lastModified } : {}),
-    });
+		if (addedUrls.has(url)) {
+			return;
+		}
 
-    addedUrls.add(url);
-  }
+		entries.push({
+			url,
+			...(lastModified ? { lastModified } : {}),
+		});
 
-  for (const post of posts) {
-    if (!post.slug) continue;
+		addedUrls.add(url);
+	}
 
-    const url = absoluteUrl(`/blog/${post.slug}`);
-    if (addedUrls.has(url)) continue;
+	// Static website pages.
+	for (const route of staticRoutes) {
+		addEntry(route.path, validDate(route.lastModified));
+	}
 
-    const lastModified = validDate(post.updatedAt || post.date);
+	// Published career vacancies.
+	for (const job of getPublishedJobs()) {
+		if (!job.slug) {
+			continue;
+		}
 
-    entries.push({
-      url,
-      ...(lastModified ? { lastModified } : {}),
-    });
+		addEntry(`/careers/${job.slug}`, latestKnownDate(job.datePosted, job.updatedAt));
+	}
 
-    addedUrls.add(url);
-  }
+	// Published blog articles.
+	for (const post of getPublishedPosts()) {
+		if (!post.slug) {
+			continue;
+		}
 
-  return entries;
+		addEntry(`/blog/${post.slug}`, latestKnownDate(post.date, post.updatedAt));
+	}
+
+	return entries;
 }
