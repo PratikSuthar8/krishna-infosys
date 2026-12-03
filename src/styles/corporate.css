@@ -1,0 +1,410 @@
+/* =========================================
+   KRISHNA INFOSYS
+   Corporate Design System — Version 1.0
+   ========================================= */
+
+:root {
+  /* Brand */
+  --ki-orange: #f36b16;
+  --ki-primary: #b94708;
+  --ki-primary-hover: #963906;
+  --ki-primary-soft: #fff2e9;
+
+  /* Typography */
+  --ki-ink: #161b20;
+  --ki-text: #535c64;
+  --ki-muted: #68737c;
+
+  /* Surfaces */
+  --ki-white: #ffffff;
+  --ki-ivory: #f5f4f0;
+  --ki-mist: #edf0f2;
+  --ki-charcoal: #202a32;
+
+  /* Borders */
+  --ki-border: #e1e4e5;
+  --ki-border-strong: #c5cacf;
+
+  /* Typography families */
+  --ki-font-heading: "Manrope Variable", Arial, sans-serif;
+  --ki-font-body: "Inter Variable", Arial, sans-serif;
+
+  /* Typography scale */
+  --ki-display: clamp(2.5rem, 4.6vw, 4.75rem);
+  --ki-heading-xl: clamp(2.1rem, 3.5vw, 3.5rem);
+  --ki-heading-lg: clamp(1.75rem, 2.8vw, 2.75rem);
+  --ki-heading-md: clamp(1.3rem, 2vw, 1.75rem);
+  --ki-body: clamp(0.9375rem, 1.1vw, 1.0625rem);
+
+  /* Layout */
+  --ki-container: 1440px;
+  --ki-gutter: clamp(20px, 4.5vw, 72px);
+  --ki-section-space: clamp(64px, 8vw, 120px);
+
+  /* Spacing */
+  --ki-space-1: 4px;
+  --ki-space-2: 8px;
+  --ki-space-3: 12px;
+  --ki-space-4: 16px;
+  --ki-space-5: 24px;
+  --ki-space-6: 32px;
+  --ki-space-7: 48px;
+  --ki-space-8: 64px;
+  --ki-space-9: 96px;
+
+  /* Shape */
+  --ki-radius-sm: 4px;
+  --ki-radius-md: 8px;
+  --ki-radius-lg: 12px;
+  --ki-radius-xl: 16px;
+
+  /* Elevation */
+  --ki-shadow-sm: 0 2px 8px rgb(22 27 32 / 5%);
+  --ki-shadow-md: 0 8px 32px rgb(22 27 32 / 8%);
+  --ki-shadow-lg: 0 24px 64px rgb(22 27 32 / 12%);
+
+  /* Animation */
+  --ki-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ki-duration-fast: 180ms;
+  --ki-duration-normal: 320ms;
+  --ki-duration-slow: 700ms;
+
+  /* Navigation */
+  --ki-header-height: 88px;
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY
+   ========================================= */
+
+html body {
+  font-family: var(--ki-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body :where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--ki-font-heading);
+}
+
+::selection {
+  color: var(--ki-ink);
+  background: #ffd9bf;
+}
+
+/* =========================================
+   LAYOUT PRIMITIVES
+   ========================================= */
+
+.ki-container {
+  width: 100%;
+  max-width: var(--ki-container);
+  margin-inline: auto;
+  padding-inline: var(--ki-gutter);
+}
+
+.ki-section {
+  padding-block: var(--ki-section-space);
+}
+
+.ki-section-compact {
+  padding-block: clamp(40px, 5vw, 80px);
+}
+
+.ki-surface-white {
+  background-color: var(--ki-white);
+  color: var(--ki-ink);
+}
+
+.ki-surface-ivory {
+  background-color: var(--ki-ivory);
+  color: var(--ki-ink);
+}
+
+.ki-surface-mist {
+  background-color: var(--ki-mist);
+  color: var(--ki-ink);
+}
+
+.ki-surface-dark {
+  background-color: var(--ki-charcoal);
+  color: var(--ki-white);
+}
+
+.ki-divider {
+  border: 0;
+  border-top: 1px solid var(--ki-border);
+}
+
+/* =========================================
+   TYPOGRAPHY PRIMITIVES
+   ========================================= */
+
+.ki-display {
+  font-family: var(--ki-font-heading);
+  font-size: var(--ki-display);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.ki-heading-xl {
+  font-family: var(--ki-font-heading);
+  font-size: var(--ki-heading-xl);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.ki-heading-lg {
+  font-family: var(--ki-font-heading);
+  font-size: var(--ki-heading-lg);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.ki-heading-md {
+  font-family: var(--ki-font-heading);
+  font-size: var(--ki-heading-md);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.ki-body {
+  font-family: var(--ki-font-body);
+  font-size: var(--ki-body);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ki-text);
+}
+
+.ki-surface-dark .ki-body {
+  color: #d6dde2;
+}
+
+.ki-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ki-primary);
+}
+
+.ki-eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.ki-surface-dark .ki-eyebrow {
+  color: #ffad78;
+}
+
+/* =========================================
+   CORPORATE BUTTONS
+   ========================================= */
+
+.ki-button {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--ki-radius-sm);
+  font-family: var(--ki-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--ki-duration-normal) var(--ki-ease),
+    border-color var(--ki-duration-normal) var(--ki-ease),
+    color var(--ki-duration-normal) var(--ki-ease),
+    transform var(--ki-duration-normal) var(--ki-ease);
+}
+
+.ki-button.ki-button--primary {
+  background-color: var(--ki-primary);
+  border-color: var(--ki-primary);
+  color: #ffffff;
+}
+
+.ki-button.ki-button--primary:hover {
+  background-color: var(--ki-primary-hover);
+  border-color: var(--ki-primary-hover);
+  color: #ffffff;
+}
+
+.ki-button.ki-button--secondary {
+  background-color: transparent;
+  border-color: var(--ki-border-strong);
+  color: var(--ki-ink);
+}
+
+.ki-button.ki-button--secondary:hover {
+  background-color: var(--ki-ivory);
+  border-color: var(--ki-ink);
+  color: var(--ki-ink);
+}
+
+.ki-button.ki-button--light {
+  background-color: transparent;
+  border-color: rgb(255 255 255 / 40%);
+  color: #ffffff;
+}
+
+.ki-button.ki-button--light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ki-ink);
+}
+
+.ki-button svg {
+  flex-shrink: 0;
+  transition: transform var(--ki-duration-normal) var(--ki-ease);
+}
+
+@media (hover: hover) {
+  .ki-button:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.ki-button:active {
+  transform: scale(0.98);
+}
+
+.ki-button:focus-visible,
+.ki-text-link:focus-visible,
+.ki-media-link:focus-visible {
+  outline: 3px solid var(--ki-orange);
+  outline-offset: 4px;
+}
+
+.ki-button:disabled,
+.ki-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   EDITORIAL TEXT LINKS
+   ========================================= */
+
+.ki-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 5px;
+  color: var(--ki-primary);
+  border-bottom: 1px solid currentColor;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ki-duration-fast) ease;
+}
+
+.ki-text-link:hover {
+  color: var(--ki-primary-hover);
+}
+
+/* =========================================
+   PHOTOGRAPHY
+   ========================================= */
+
+.ki-media {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--ki-mist);
+}
+
+.ki-media img {
+  object-fit: cover;
+  transition: transform var(--ki-duration-slow) var(--ki-ease);
+}
+
+@media (hover: hover) {
+  .ki-media-link:hover .ki-media img {
+    transform: scale(1.04);
+  }
+}
+
+/* =========================================
+   EDITORIAL GRID
+   ========================================= */
+
+.ki-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 40px);
+}
+
+.ki-grid > * {
+  min-width: 0;
+}
+
+/* =========================================
+   RESPONSIVE FOUNDATION
+   ========================================= */
+
+@media (max-width: 1023px) {
+  :root {
+    --ki-header-height: 76px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ki-header-height: 68px;
+    --ki-gutter: 20px;
+  }
+
+  .ki-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ki-button {
+    min-height: 50px;
+    padding-inline: 20px;
+  }
+
+  .ki-display {
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ki-button,
+  .ki-button svg,
+  .ki-text-link,
+  .ki-media img {
+    transition: none;
+  }
+
+  .ki-button:hover svg,
+  .ki-button:active,
+  .ki-media-link:hover .ki-media img {
+    transform: none;
+  }
+}

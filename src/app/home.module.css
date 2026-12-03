@@ -1,0 +1,918 @@
+/* Krishna Infosys — Engineering Experience */
+
+.home {
+  --paper: #f5f5f2;
+  --white: #ffffff;
+  --ink: #20262a;
+  --muted: #596168;
+  --accent: #b94708;
+  --orange: #f36b16;
+  --line: #dedfdb;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--white);
+  color: var(--ink);
+}
+
+.home a {
+  text-decoration: none;
+}
+
+.home a:focus-visible,
+.home button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.home h1,
+.home h2,
+.home h3 {
+  font-family: "Manrope Variable", Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5vw, 80px);
+}
+
+.section {
+  padding-block: clamp(72px, 9vw, 128px);
+}
+
+.cover {
+  object-fit: cover;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.5rem);
+  font-weight: 550;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.body,
+.introText {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.sectionIntro {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.introText {
+  max-width: 440px;
+}
+
+.textLink {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid currentColor;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 550;
+  transition: color 200ms ease;
+}
+
+.textLink:hover {
+  color: #883405;
+}
+
+/* ===================================
+   Buttons
+   =================================== */
+
+.primaryButton,
+.secondaryButton,
+.heroSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 16px 24px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.home .primaryButton {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.home .primaryButton:hover {
+  background: #963906;
+  color: #ffffff;
+}
+
+.home .secondaryButton {
+  color: var(--ink);
+  border-color: #b9bfbd;
+}
+
+.home .secondaryButton:hover {
+  background: #e9ebe7;
+}
+
+.home .heroSecondary {
+  color: #ffffff;
+  border-color: rgb(255 255 255 / 42%);
+}
+
+.home .heroSecondary:hover {
+  background: #ffffff;
+  color: #20262a;
+}
+
+/* ===================================
+   Cinematic hero
+   =================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  min-height: 640px;
+  min-height: clamp(640px, calc(100svh - 88px), 820px);
+  overflow: hidden;
+  background: #20272a;
+  color: #ffffff;
+}
+
+.heroMedia,
+.heroImage,
+.heroShade {
+  position: absolute;
+  inset: 0;
+}
+
+.heroMedia {
+  z-index: -3;
+  overflow: hidden;
+}
+
+.heroImage img {
+  object-position: 65% center;
+}
+
+.heroShade {
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    rgb(17 23 27 / 96%) 0%,
+    rgb(17 23 27 / 91%) 30%,
+    rgb(17 23 27 / 68%) 55%,
+    rgb(17 23 27 / 12%) 100%
+  );
+}
+
+.heroInner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding: 80px clamp(24px, 5vw, 80px);
+}
+
+.heroContent {
+  width: min(100%, 660px);
+}
+
+.heroKicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #e0e2e1;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.orangeMark {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+}
+
+.heroTitle {
+  color: #ffffff;
+  font-size: clamp(3rem, 5.1vw, 5rem);
+  line-height: 1.06;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+}
+
+.heroLine {
+  width: 64px;
+  height: 3px;
+  margin-block: 28px;
+  background: var(--orange);
+}
+
+.heroDescription {
+  max-width: 480px;
+  color: #e1e4e4;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.8;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.heroReference {
+  position: absolute;
+  right: clamp(24px, 5vw, 80px);
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: rgb(17 23 27 / 78%);
+  color: #ffffff;
+  text-align: right;
+  font-size: 11px;
+}
+
+.heroBottom {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 0.65fr;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  background: rgb(17 23 27 / 74%);
+  padding-inline: clamp(24px, 5vw, 80px);
+}
+
+.heroBottom > div,
+.heroBottom .scrollLink {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.referenceNumber {
+  color: #ffb88e;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.heroBottom .scrollLink {
+  justify-content: flex-end;
+}
+
+.scrollLink span {
+  font-size: 20px;
+}
+
+/* ===================================
+   Company introduction
+   =================================== */
+
+.companyIntro {
+  padding-block: clamp(56px, 6vw, 88px);
+  border-bottom: 1px solid var(--line);
+}
+
+.companyGrid {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.companyYear {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-left: 24px;
+  border-left: 3px solid var(--orange);
+}
+
+.companyYear strong {
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+
+.companyYear span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.statement {
+  max-width: 740px;
+  margin-bottom: 20px;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 550;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.companyGrid .textLink {
+  margin-top: 24px;
+}
+
+/* ===================================
+   Interactive engineering catalogue
+   =================================== */
+
+.explorerSection {
+  background: var(--paper);
+  scroll-margin-top: 120px;
+}
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.55fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.serviceNavigation {
+  border-top: 1px solid var(--line);
+}
+
+.navigationCaption {
+  padding-block: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.serviceButton {
+  display: grid;
+  grid-template-columns: 32px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 16px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font-size: clamp(15px, 1.5vw, 19px);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 220ms ease,
+    background-color 220ms ease;
+}
+
+.serviceNumber {
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.serviceButton:hover {
+  background: #eaece8;
+}
+
+.serviceButton.serviceActive {
+  background: #e6e9e5;
+  color: var(--accent);
+  box-shadow: inset 3px 0 var(--orange);
+}
+
+.serviceActive .serviceNumber {
+  color: var(--accent);
+}
+
+.allSolutions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.serviceStage {
+  position: relative;
+  min-width: 0;
+}
+
+.servicePhotography {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  overflow: hidden;
+  background: #dce0de;
+}
+
+.servicePhotograph {
+  position: absolute;
+  inset: 0;
+}
+
+.photoReference {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+  padding: 12px 16px;
+  background: #20272a;
+  color: #ffffff;
+  font-size: 11px;
+}
+
+.serviceDetail {
+  position: relative;
+  width: calc(100% - 40px);
+  min-height: 280px;
+  margin-top: -32px;
+  padding: clamp(24px, 3vw, 40px);
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+.serviceDetail h3 {
+  margin-bottom: 12px;
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+
+.serviceDetail p {
+  max-width: 600px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.serviceSystems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 20px 0;
+  list-style: none;
+}
+
+.serviceSystems li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.serviceSystems li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  background: var(--orange);
+}
+
+.serviceDetail .textLink {
+  margin-top: 8px;
+}
+
+/* ===================================
+   Industries — architectural split
+   =================================== */
+
+.industries {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  background: #e9ece8;
+}
+
+.industryPhoto {
+  position: relative;
+  min-height: 640px;
+}
+
+.industryContent {
+  padding: clamp(40px, 5vw, 80px);
+  align-self: center;
+}
+
+.industryContent .body {
+  margin-top: 24px;
+}
+
+.industryList {
+  margin-top: 32px;
+  border-top: 1px solid #ccd0cb;
+}
+
+.industryRow {
+  display: grid;
+  grid-template-columns: 32px 1fr 18px;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid #ccd0cb;
+  font-size: 14px;
+  transition: color 200ms ease;
+}
+
+.industryRow:hover {
+  color: var(--accent);
+}
+
+/* ===================================
+   Project index
+   =================================== */
+
+.projectList {
+  border-top: 1px solid var(--line);
+}
+
+.projectRow {
+  display: grid;
+  grid-template-columns:
+    56px
+    minmax(0, 0.9fr)
+    minmax(0, 1.2fr)
+    48px;
+  gap: 24px;
+  align-items: center;
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.projectIndex {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 14px;
+}
+
+.projectIdentity h3 {
+  margin-block: 10px;
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+.projectIdentity p,
+.projectIdentity > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.projectDetails p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.projectDetails span {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.projectArrow {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.projectArrow:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* ===================================
+   Engineering methodology
+   =================================== */
+
+.processSection {
+  background: var(--paper);
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.processItem {
+  padding-top: 28px;
+  border-top: 1px solid #b9bfba;
+}
+
+.processNumber {
+  margin-bottom: 28px;
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 24px;
+}
+
+.processItem h3 {
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 550;
+}
+
+.processItem p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ===================================
+   Technology ecosystem
+   =================================== */
+
+.brandGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.brandLogo {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.brandImage {
+  width: 100%;
+  max-width: 140px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* ===================================
+   Consultation
+   =================================== */
+
+.consultation {
+  padding-block: clamp(56px, 7vw, 96px);
+  background: #e9ece8;
+  border-top: 1px solid var(--line);
+}
+
+.consultationGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: end;
+  gap: 48px;
+}
+
+.consultationGrid .body {
+  max-width: 600px;
+  margin-top: 24px;
+}
+
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  justify-self: end;
+  width: min(100%, 320px);
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+
+@media (max-width: 1050px) {
+  .heroReference {
+    display: none;
+  }
+
+  .explorer {
+    gap: 24px;
+  }
+
+  .industries {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .industryPhoto {
+    min-height: 560px;
+  }
+
+  .brandGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sectionIntro,
+  .companyGrid,
+  .explorer,
+  .industries,
+  .consultationGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero {
+    min-height: 660px;
+  }
+
+  .heroInner {
+    padding-block: 72px;
+  }
+
+  .industryPhoto {
+    min-height: 400px;
+  }
+
+  .serviceDetail {
+    min-height: 250px;
+  }
+
+  .serviceButton {
+    min-height: 60px;
+  }
+
+  .projectRow {
+    grid-template-columns: 32px 1fr 40px;
+    gap: 16px;
+  }
+
+  .projectDetails {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+
+  .projectArrow {
+    grid-column: 3;
+    grid-row: 1;
+    width: 40px;
+    height: 40px;
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contactActions {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .heroInner {
+    display: block;
+    padding: 64px 24px 48px;
+  }
+
+  .heroMedia {
+    inset: auto 0 0;
+    height: 65%;
+  }
+
+  .heroShade {
+    background: linear-gradient(
+      180deg,
+      #20272a 0%,
+      #20272a 26%,
+      rgb(32 39 42 / 92%) 52%,
+      rgb(32 39 42 / 80%) 100%
+    );
+  }
+
+  .heroTitle {
+    font-size: clamp(2.6rem, 10vw, 3.6rem);
+  }
+
+  .heroKicker {
+    font-size: 12px;
+  }
+
+  .heroActions {
+    flex-direction: column;
+  }
+
+  .heroActions > * {
+    width: 100%;
+  }
+
+  .heroBottom {
+    grid-template-columns: 1fr;
+    padding-block: 12px;
+  }
+
+  .heroBottom > div {
+    min-height: 40px;
+  }
+
+  .heroBottom .scrollLink {
+    display: none;
+  }
+
+  .sectionIntro {
+    margin-bottom: 32px;
+  }
+
+  .servicePhotography {
+    min-height: 240px;
+  }
+
+  .serviceDetail {
+    width: 100%;
+    margin-top: 0;
+    min-height: 0;
+  }
+
+  .industryPhoto {
+    min-height: 280px;
+  }
+
+  .industryContent {
+    padding: 40px 24px;
+  }
+
+  .processGrid {
+    gap: 32px 20px;
+  }
+
+  .brandGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brandLogo {
+    min-height: 96px;
+    padding: 16px;
+  }
+
+  .companyGrid {
+    gap: 40px;
+  }
+
+  .projectIdentity h3 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
