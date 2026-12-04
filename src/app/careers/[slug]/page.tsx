@@ -9,18 +9,24 @@ import { breadcrumbSchema, jobPostingSchema } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
-
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const jobs = await getPublishedJobs();
-  return jobs.map((j) => ({ slug: j.slug }));
+
+  return jobs.map((job) => ({
+    slug: job.slug,
+  }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Props): Promise<Metadata> {
   const { slug } = await params;
   const job = await getPublishedJob(slug);
+
   if (!job) return {};
+
   return buildMetadata({
     title: `${job.role} Jobs in Ahmedabad`,
     description:
@@ -33,14 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function JobPage({ params }: Props) {
   const { slug } = await params;
   const job = await getPublishedJob(slug);
-  if (!job) notFound();
-  const company = getCompany();
 
-  const description =
-    job.summary ||
-    (Array.isArray(job.description)
-      ? job.description.join(" ")
-      : String(job.description || job.role));
+  if (!job) notFound();
+
+  const company = getCompany();
+  const postingSchema = jobPostingSchema(job);
 
   return (
     <main>
@@ -51,30 +54,9 @@ export default async function JobPage({ params }: Props) {
           { name: job.role, path: `/careers/${job.slug}` },
         ])}
       />
-      <JsonLd
-        data={jobPostingSchema({
-          title: job.role,
-          description,
-          slug: job.slug,
-          employmentType: "FULL_TIME",
-          datePosted: job.datePosted,
-          validThrough: job.validThrough,
-          location: job.location,
-          experience: job.experience,
-          html: [
-            ...(Array.isArray(job.description) ? job.description : [job.description]),
-            ...(Array.isArray((job as { responsibilities?: string[] }).responsibilities)
-              ? (job as { responsibilities?: string[] }).responsibilities!
-              : []),
-            ...(Array.isArray((job as { requirements?: string[] }).requirements)
-              ? (job as { requirements?: string[] }).requirements!
-              : []),
-          ]
-            .filter(Boolean)
-            .map((t) => `<p>${String(t)}</p>`)
-            .join(""),
-        })}
-      />
+
+      {postingSchema && <JsonLd data={postingSchema} />}
+
       <JobDetailView job={job} company={company} />
     </main>
   );

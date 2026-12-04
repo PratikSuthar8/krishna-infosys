@@ -15,6 +15,7 @@ export type PublicPost = {
 };
 
 export type PublicJob = (typeof jobsData.jobs)[number] & {
+  status?: "open" | "closed" | "draft";
   datePosted?: string;
   validThrough?: string;
   updatedAt?: string;

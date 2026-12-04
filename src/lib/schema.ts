@@ -1,5 +1,6 @@
 import { contact } from "@/lib/contact";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
+import type { PublicJob } from "@/lib/content";
 
 const siteUrl = siteConfig.url;
 
@@ -137,46 +138,127 @@ export function siteGraphSchema() {
   };
 }
 
-export function jobPostingSchema(job: {
-  title: string;
-  description: string;
-  /** Full description as simple HTML; preferred over `description` */
-  html?: string;
-  datePosted?: string;
-  validThrough?: string;
-  employmentType?: string;
-  location?: string;
-  experience?: string;
-  slug: string;
-}) {
+function isValidJobDate(value?: string): value is string {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+
+  const date = new Date(`${value}T00:00:00.000Z`);
+
+  return (
+    !Number.isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value
+  );
+}
+
+function escapeJobHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function jobDescriptionHtml(job: PublicJob): string {
+  const paragraphs = job.description
+    .filter((text) => text.trim())
+    .map((text) => `<p>${escapeJobHtml(text)}</p>`)
+    .join("");
+
+  const list = (items: string[]) =>
+    `<ul>${items
+      .filter((text) => text.trim())
+      .map((text) => `<li>${escapeJobHtml(text)}</li>`)
+      .join("")}</ul>`;
+
+  return [
+    paragraphs,
+    "<p><strong>Responsibilities</strong></p>",
+    list(job.responsibilities),
+    "<p><strong>Requirements</strong></p>",
+    list(job.requirements),
+    `<p>Employment type: ${escapeJobHtml(job.type)}</p>`,
+    `<p>Experience: ${escapeJobHtml(job.experience)}</p>`,
+    `<p>Location: ${escapeJobHtml(job.location)}</p>`,
+  ].join("");
+}
+
+export function jobPostingSchema(job: PublicJob) {
+  // Only explicitly confirmed open vacancies qualify for markup.
+  if (job.status !== "open" || !isValidJobDate(job.datePosted)) {
+    return null;
+  }
+
+  // Compare calendar dates using Indian Standard Time.
+  const today = new Date(Date.now() + 330 * 60_000)
+    .toISOString()
+    .slice(0, 10);
+
+  if (job.datePosted > today) {
+    return null;
+  }
+
+  const validThrough = job.validThrough;
+
+  if (validThrough !== undefined) {
+    if (
+      !isValidJobDate(validThrough) ||
+      validThrough < job.datePosted ||
+      validThrough < today
+    ) {
+      return null;
+    }
+  }
+
+  const employmentTypes: Record<string, string> = {
+    "full-time": "FULL_TIME",
+    "part-time": "PART_TIME",
+    "contract": "CONTRACTOR",
+    "temporary": "TEMPORARY",
+    "internship": "INTERN",
+  };
+
+  const employmentType = employmentTypes[job.type.trim().toLowerCase()];
+
+  // Current vacancy data establishes Ahmedabad as the work location,
+  // but does not establish an exact worksite for every position.
+  const locality = job.location.split("·")[0].trim();
+  if (locality !== "Ahmedabad") {
+    return null;
+  }
+
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
-    title: job.title,
-    description: job.html || `<p>${job.description}</p>`,
-    // Real posting date only. Never default to "today": Google treats
-    // constantly-new dates as a spam signal for job listings.
-    ...(job.datePosted ? { datePosted: job.datePosted } : {}),
-    ...(job.validThrough ? { validThrough: job.validThrough } : {}),
+    title: job.role,
+    description: jobDescriptionHtml(job),
+    identifier: {
+      "@type": "PropertyValue",
+      name: siteConfig.name,
+      value: job.slug,
+    },
+    datePosted: job.datePosted,
+    ...(validThrough
+      ? { validThrough: `${validThrough}T23:59:59+05:30` }
+      : {}),
     hiringOrganization: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
       name: "Krishna Infosys",
       sameAs: siteUrl,
-      logo: `${siteUrl}/icon.png`,
+      logo: absoluteUrl("/icon.png"),
     },
     jobLocation: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
-        streetAddress: contact.address.operational.lines.slice(0, -1).join(", "),
-        addressLocality: "Ahmedabad",
+        addressLocality: locality,
         addressRegion: "Gujarat",
-        postalCode: "380009",
         addressCountry: "IN",
       },
     },
-    employmentType: job.employmentType || "FULL_TIME",
+    ...(employmentType ? { employmentType } : {}),
     ...(job.experience
       ? {
           experienceRequirements: {
@@ -185,8 +267,7 @@ export function jobPostingSchema(job: {
           },
         }
       : {}),
-    directApply: true,
-    url: `${siteUrl}/careers/${job.slug}`,
+    url: absoluteUrl(`/careers/${job.slug}`),
   };
 }
 
