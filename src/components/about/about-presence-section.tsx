@@ -55,8 +55,10 @@ export function AboutPresenceSection() {
         const section = sectionRef.current;
         if (!section) return;
 
-        const ctx = gsap.context((self) => {
-            self.add(() => setupCountUps(section, "top 88%"));
+        const cleanupCounts = setupCountUps(section, "top 88%");
+        const mm = gsap.matchMedia(section);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
 
             gsap.from(".presence-reveal", {
                 y: 40,
@@ -108,9 +110,12 @@ export function AboutPresenceSection() {
                     once: true,
                 },
             });
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => {
+            mm.revert();
+            cleanupCounts?.();
+        };
     }, []);
 
     return (

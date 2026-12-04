@@ -15,13 +15,16 @@ export function DomainCta({ domain }: { domain: DomainConfig }) {
   const Icon = domain.cta.icon;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".dom-cta", {
         y: 36, opacity: 0, duration: 0.85, ease: "power3.out",
         scrollTrigger: { trigger: ".dom-cta", start: "top 88%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

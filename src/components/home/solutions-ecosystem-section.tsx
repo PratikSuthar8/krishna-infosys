@@ -1,5 +1,9 @@
 "use client";
 
+import { useReducedMotion } from "framer-motion";
+
+import { getScrollBehavior } from "@/lib/motion-preference";
+
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
@@ -125,6 +129,7 @@ const connectorLines = [
 ];
 
 export function SolutionsEcosystemSection() {
+  const reducedMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
   const desktopExperienceRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
@@ -160,7 +165,7 @@ export function SolutionsEcosystemSection() {
 
     window.scrollTo({
       top: targetScroll,
-      behavior: "smooth",
+      behavior: getScrollBehavior(),
     });
 
     window.setTimeout(() => {
@@ -173,7 +178,9 @@ export function SolutionsEcosystemSection() {
   }, [active]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const motion = gsap.matchMedia(sectionRef);
+
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".solutions-reveal", {
         y: 35,
         opacity: 0,
@@ -271,13 +278,13 @@ export function SolutionsEcosystemSection() {
         }
       );
 
-      return () => mm.revert();
-    }, sectionRef);
+      return () => {
+        scrollTriggerRef.current = null;
+        mm.revert();
+      };
+    });
 
-    return () => {
-      scrollTriggerRef.current = null;
-      ctx.revert();
-    };
+    return () => motion.revert();
   }, []);
 
   return (
@@ -446,10 +453,14 @@ export function SolutionsEcosystemSection() {
 
               {/* CORE */}
               <motion.div
-                animate={{ scale: [1, 1.018, 1] }}
+                animate={
+                  reducedMotion
+                    ? { scale: 1 }
+                    : { scale: [1, 1.018, 1] }
+                }
                 transition={{
                   duration: 4,
-                  repeat: Infinity,
+                  repeat: reducedMotion ? 0 : Infinity,
                   ease: "easeInOut",
                 }}
                 className="absolute left-1/2 top-1/2 z-10 flex h-[158px] w-[158px] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-[11px] border-white bg-[#171717] text-center shadow-[0_30px_70px_rgba(0,0,0,.16)]"

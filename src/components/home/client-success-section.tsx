@@ -1,5 +1,11 @@
 "use client";
 
+import {
+  prefersReducedMotion,
+  REDUCED_MOTION_QUERY,
+  STANDARD_MOTION_QUERY,
+} from "@/lib/motion-preference";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
@@ -183,6 +189,7 @@ export function ClientSuccessSection() {
   const [active, setActive] = useState(0);
   const [animating, setAnimating] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(0);
   const animatingRef = useRef(false);
@@ -199,6 +206,13 @@ export function ClientSuccessSection() {
   const transitionTo = useCallback((next: number, dir: -1 | 1 = 1) => {
     if (animatingRef.current) return;
     if (next === activeRef.current) return;
+
+    if (prefersReducedMotion()) {
+      activeRef.current = next;
+      setActive(next);
+      return;
+    }
+
     setAnimating(true);
     animatingRef.current = true;
     const el = panelRef.current;
@@ -247,19 +261,124 @@ export function ClientSuccessSection() {
     [total, transitionTo],
   );
 
-  // Autoplay every 6s — pause on hover / when tab hidden
+  // Cancel active transitions when motion is reduced
+  // and release component-owned tweens on unmount.
   useEffect(() => {
-    if (paused) return;
-    const id = window.setInterval(() => {
-      if (document.hidden || animatingRef.current) return;
-      const next = (activeRef.current + 1) % total;
-      transitionTo(next, 1);
-    }, 6000);
-    return () => window.clearInterval(id);
-  }, [paused, total, transitionTo]);
+    const panel = panelRef.current;
+
+    const preference = window.matchMedia(
+      REDUCED_MOTION_QUERY
+    );
+
+    const handleMotionChange = () => {
+      if (!preference.matches) return;
+
+      if (panel) {
+        gsap.killTweensOf(panel);
+
+        gsap.set(panel, {
+          clearProps: "transform,opacity",
+        });
+      }
+
+      animatingRef.current = false;
+      setAnimating(false);
+    };
+
+    preference.addEventListener(
+      "change",
+      handleMotionChange
+    );
+
+    return () => {
+      preference.removeEventListener(
+        "change",
+        handleMotionChange
+      );
+
+      if (panel) {
+        gsap.killTweensOf(panel);
+      }
+    };
+  }, []);
+
+  // Autoplay only when permitted by motion preferences.
+  useEffect(() => {
+    const preference = window.matchMedia(
+      REDUCED_MOTION_QUERY
+    );
+
+    let interval: number | undefined;
+
+    const stopAutoplay = () => {
+      if (interval !== undefined) {
+        window.clearInterval(interval);
+        interval = undefined;
+      }
+    };
+
+    const synchronizeAutoplay = () => {
+      stopAutoplay();
+
+      if (
+        preference.matches ||
+        paused ||
+        userPaused ||
+        document.hidden
+      ) {
+        return;
+      }
+
+      interval = window.setInterval(() => {
+        if (
+          preference.matches ||
+          document.hidden ||
+          animatingRef.current ||
+          sectionRef.current?.contains(
+            document.activeElement
+          )
+        ) {
+          return;
+        }
+
+        const next =
+          (activeRef.current + 1) % total;
+
+        transitionTo(next, 1);
+      }, 6000);
+    };
+
+    preference.addEventListener(
+      "change",
+      synchronizeAutoplay
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      synchronizeAutoplay
+    );
+
+    synchronizeAutoplay();
+
+    return () => {
+      stopAutoplay();
+
+      preference.removeEventListener(
+        "change",
+        synchronizeAutoplay
+      );
+
+      document.removeEventListener(
+        "visibilitychange",
+        synchronizeAutoplay
+      );
+    };
+  }, [paused, userPaused, total, transitionTo]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add(STANDARD_MOTION_QUERY, () => {
       gsap.from(".success-reveal", {
         y: 28,
         opacity: 0,
@@ -272,17 +391,52 @@ export function ClientSuccessSection() {
           once: true,
         },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") go(-1);
-      if (e.key === "ArrowRight") go(1);
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
+
+      if (
+        event.target instanceof Element &&
+        event.target.closest(
+          "input, textarea, select, [contenteditable]"
+        )
+      ) {
+        return;
+      }
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        go(-1);
+      }
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        go(1);
+      }
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
+    section.addEventListener("keydown", onKey);
+
+    return () => {
+      section.removeEventListener("keydown", onKey);
+    };
   }, [go]);
 
   return (
@@ -304,6 +458,14 @@ export function ClientSuccessSection() {
             <span className="text-[12px] tabular-nums text-black/40">
               {String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
             </span>
+            <button
+              type="button"
+              onClick={() => setUserPaused((value) => !value)}
+              className="rounded-full border border-black/10 bg-white px-3 py-2 text-[11px] font-medium text-[#171717] transition-colors hover:border-[#f56616]/40 motion-reduce:hidden"
+            >
+              {userPaused ? "Resume autoplay" : "Pause autoplay"}
+            </button>
+
             <div className="flex gap-2">
               <button
                 type="button"

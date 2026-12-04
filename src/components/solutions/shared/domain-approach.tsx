@@ -12,7 +12,9 @@ export function DomainApproach({ domain }: { domain: DomainConfig }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".dom-apr-intro", {
         y: 36, opacity: 0, duration: 0.85, stagger: 0.09, ease: "power3.out",
         scrollTrigger: { trigger: ".dom-apr-intro-wrap", start: "top 80%", once: true },
@@ -25,8 +27,9 @@ export function DomainApproach({ domain }: { domain: DomainConfig }) {
         y: 28, opacity: 0, duration: 0.65, stagger: 0.08, ease: "power3.out",
         scrollTrigger: { trigger: ".dom-apr-phases", start: "top 85%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

@@ -38,7 +38,9 @@ export function ContactPresenceSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".pres-card", {
                 y: 32,
                 opacity: 0,
@@ -63,9 +65,9 @@ export function ContactPresenceSection() {
                     once: true,
                 },
             });
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (

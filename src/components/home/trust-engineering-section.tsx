@@ -105,97 +105,106 @@ export function TrustEngineeringSection() {
 
     if (!section || !journey || !panel) return;
 
-    const mm = gsap.matchMedia();
+    const motion = gsap.matchMedia(section);
 
-    const ctx = gsap.context(() => {
-      gsap.from(".trust-intro-reveal", {
-        y: 42,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".trust-intro",
-          start: "top 82%",
-          once: true,
-        },
-      });
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      const mm = gsap.matchMedia();
 
-      gsap.to(".trust-orbit", {
-        rotate: 360,
-        duration: 48,
-        repeat: -1,
-        ease: "none",
-        transformOrigin: "50% 50%",
-      });
-
-      mm.add("(min-width: 1024px)", () => {
-        const stageCount = stages.length;
-
-        const updateStage = (index: number) => {
-          const nextIndex = Math.max(0, Math.min(stageCount - 1, index));
-
-          setActiveStage((current) => {
-            if (current === nextIndex) return current;
-            return nextIndex;
-          });
-        };
-
-        const trigger = ScrollTrigger.create({
-          trigger: journey,
-          start: "top top+=118",
-          end: "+=1450",
-          pin: panel,
-          pinSpacing: true,
-          anticipatePin: 1,
-          scrub: 0.65,
-          invalidateOnRefresh: true,
-
-          onUpdate: (self) => {
-            const raw = self.progress * stageCount;
-            const index = Math.min(
-              stageCount - 1,
-              Math.floor(raw)
-            );
-
-            updateStage(index);
-
-            gsap.set(progressRef.current, {
-              scaleX: self.progress,
-              transformOrigin: "left center",
-            });
+      const ctx = gsap.context(() => {
+        gsap.from(".trust-intro-reveal", {
+          y: 42,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".trust-intro",
+            start: "top 82%",
+            once: true,
           },
         });
 
-        return () => {
-          trigger.kill();
-        };
-      });
+        gsap.to(".trust-orbit", {
+          rotate: 360,
+          duration: 48,
+          repeat: -1,
+          ease: "none",
+          transformOrigin: "50% 50%",
+        });
 
-      mm.add("(max-width: 1023px)", () => {
-        const mobileCards =
-          gsap.utils.toArray<HTMLElement>(".mobile-stage-card");
+        mm.add("(min-width: 1024px)", () => {
+          const stageCount = stages.length;
 
-        mobileCards.forEach((card) => {
-          gsap.from(card, {
-            y: 34,
-            opacity: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 86%",
-              once: true,
+          const updateStage = (index: number) => {
+            const nextIndex = Math.max(0, Math.min(stageCount - 1, index));
+
+            setActiveStage((current) => {
+              if (current === nextIndex) return current;
+              return nextIndex;
+            });
+          };
+
+          const trigger = ScrollTrigger.create({
+            trigger: journey,
+            start: "top top+=118",
+            end: "+=1450",
+            pin: panel,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+
+            onUpdate: (self) => {
+              const raw = self.progress * stageCount;
+              const index = Math.min(
+                stageCount - 1,
+                Math.floor(raw)
+              );
+
+              updateStage(index);
+
+              const progress = progressRef.current;
+              if (progress && progress.isConnected) {
+                gsap.set(progress, {
+                  scaleX: self.progress,
+                  transformOrigin: "left center",
+                });
+              }
             },
           });
-        });
-      });
-    }, section);
 
-    return () => {
-      mm.revert();
-      ctx.revert();
-    };
+          return () => {
+            trigger.kill();
+          };
+        });
+
+        mm.add("(max-width: 1023px)", () => {
+          const mobileCards =
+            gsap.utils.toArray<HTMLElement>(".mobile-stage-card");
+
+          mobileCards.forEach((card) => {
+            gsap.from(card, {
+              y: 34,
+              opacity: 0,
+              duration: 0.75,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 86%",
+                once: true,
+              },
+            });
+          });
+        });
+      }, section);
+
+      return () => {
+        mm.revert();
+        ctx.revert();
+      };
+    });
+
+    return () => motion.revert();
   }, []);
 
   useEffect(() => {
@@ -205,7 +214,9 @@ export function TrustEngineeringSection() {
 
     if (!number || !icon || !copy) return;
 
-    const ctx = gsap.context(() => {
+    const stageMotion = gsap.matchMedia();
+
+    stageMotion.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         number,
         {
@@ -254,7 +265,7 @@ export function TrustEngineeringSection() {
       );
     });
 
-    return () => ctx.revert();
+    return () => stageMotion.revert();
   }, [activeStage]);
 
   const active = stages[activeStage];
@@ -328,7 +339,7 @@ export function TrustEngineeringSection() {
       {/* DESKTOP PINNED JOURNEY */}
       <div
         ref={desktopJourneyRef}
-        className="relative hidden lg:block"
+        className="relative hidden lg:block lg:motion-reduce:hidden"
       >
         <div
           ref={desktopPanelRef}
@@ -519,7 +530,7 @@ export function TrustEngineeringSection() {
       </div>
 
       {/* MOBILE / TABLET JOURNEY */}
-      <div className="relative mx-auto max-w-[1500px] px-5 pb-10 sm:px-8 lg:hidden">
+      <div className="relative mx-auto max-w-[1500px] px-5 pb-10 sm:px-8 lg:hidden lg:motion-reduce:block">
         <div className="mb-7 flex items-center justify-between border-y border-white/[0.08] py-4">
           <span className="text-[9px] font-semibold uppercase tracking-[0.23em] text-[#f56616]">
             Our delivery model

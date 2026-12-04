@@ -1,5 +1,7 @@
 "use client";
 
+import { getScrollBehavior } from "@/lib/motion-preference";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { solutionOverview as domains } from "@/data/solution-overview";
@@ -25,9 +27,27 @@ export function SolutionsDomainsSection() {
         const section = sectionRef.current;
         const chaptersWrap = chaptersWrapRef.current;
         const rail = railRef.current;
+
         if (!section || !chaptersWrap) return;
 
+        // Keep chapter navigation functional in both motion modes.
         const ctx = gsap.context(() => {
+            chapterRefs.current.forEach((el, i) => {
+                if (!el) return;
+
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top 45%",
+                    end: "bottom 45%",
+                    onEnter: () => setActiveIndex(i),
+                    onEnterBack: () => setActiveIndex(i),
+                });
+            });
+        }, section);
+
+        const mm = gsap.matchMedia(section);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".sol-chap-intro", {
                 y: 36,
                 opacity: 0,
@@ -41,34 +61,8 @@ export function SolutionsDomainsSection() {
                 },
             });
 
-            // Pin the rail for the full height of chapters (desktop only)
-            const mm = gsap.matchMedia();
-
-            mm.add("(min-width: 1024px)", () => {
-                if (!rail) return;
-
-                ScrollTrigger.create({
-                    trigger: chaptersWrap,
-                    start: "top top+=110",
-                    end: "bottom bottom-=80",
-                    pin: rail,
-                    pinSpacing: false,
-                    anticipatePin: 1,
-                    invalidateOnRefresh: true,
-                });
-            });
-
-            // Spy each chapter
-            chapterRefs.current.forEach((el, i) => {
+            chapterRefs.current.forEach((el) => {
                 if (!el) return;
-
-                ScrollTrigger.create({
-                    trigger: el,
-                    start: "top 45%",
-                    end: "bottom 45%",
-                    onEnter: () => setActiveIndex(i),
-                    onEnterBack: () => setActiveIndex(i),
-                });
 
                 gsap.from(el.querySelectorAll(".chap-reveal"), {
                     y: 28,
@@ -83,18 +77,40 @@ export function SolutionsDomainsSection() {
                     },
                 });
             });
+        });
 
-            // Refresh after layout (Lenis / fonts)
-            requestAnimationFrame(() => ScrollTrigger.refresh());
-        }, section);
+        mm.add(
+            "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+            () => {
+                if (!rail) return;
 
-        return () => ctx.revert();
+                ScrollTrigger.create({
+                    trigger: chaptersWrap,
+                    start: "top top+=110",
+                    end: "bottom bottom-=80",
+                    pin: rail,
+                    pinSpacing: false,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                });
+            }
+        );
+
+        const frame = requestAnimationFrame(() =>
+            ScrollTrigger.refresh()
+        );
+
+        return () => {
+            cancelAnimationFrame(frame);
+            mm.revert();
+            ctx.revert();
+        };
     }, []);
 
     const scrollToChapter = (index: number) => {
         const el = chapterRefs.current[index];
         if (!el) return;
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
     };
 
     return (

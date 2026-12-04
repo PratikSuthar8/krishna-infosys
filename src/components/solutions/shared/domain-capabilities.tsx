@@ -12,7 +12,9 @@ export function DomainCapabilities({ domain }: { domain: DomainConfig }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".dom-cap-intro", {
         y: 36, opacity: 0, duration: 0.85, stagger: 0.09, ease: "power3.out",
         scrollTrigger: { trigger: ".dom-cap-intro-wrap", start: "top 80%", once: true },
@@ -21,8 +23,9 @@ export function DomainCapabilities({ domain }: { domain: DomainConfig }) {
         y: 40, opacity: 0, duration: 0.75, stagger: 0.08, ease: "power3.out",
         scrollTrigger: { trigger: ".dom-cap-grid", start: "top 78%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

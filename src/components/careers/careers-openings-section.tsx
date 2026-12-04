@@ -31,7 +31,9 @@ export function CareersOpeningsSection({ openings }: { openings: Opening[] }) {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(section);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".open-anim", {
         y: 24,
         opacity: 0,
@@ -40,8 +42,9 @@ export function CareersOpeningsSection({ openings }: { openings: Opening[] }) {
         ease: "power3.out",
         scrollTrigger: { trigger: section, start: "top 80%" },
       });
-    }, section);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, [openings.length]);
 
   return (

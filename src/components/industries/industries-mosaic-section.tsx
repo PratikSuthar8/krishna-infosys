@@ -98,7 +98,9 @@ export function IndustriesMosaicSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".mosaic-intro", {
                 y: 36,
                 opacity: 0,
@@ -124,9 +126,9 @@ export function IndustriesMosaicSection() {
                     once: true,
                 },
             });
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (

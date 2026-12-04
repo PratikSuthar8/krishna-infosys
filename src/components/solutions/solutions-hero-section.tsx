@@ -1,5 +1,7 @@
 "use client";
 
+import { startMotionAwareInterval } from "@/lib/motion-preference";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -52,7 +54,9 @@ export function SolutionsHeroSection() {
     const [paused, setPaused] = useState(false);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
             tl.from(".sol-hero-eyebrow", { y: 16, opacity: 0, duration: 0.55 })
@@ -79,18 +83,18 @@ export function SolutionsHeroSection() {
                     },
                     "-=0.4"
                 );
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     /* cycle 0 → 1 → 2 → 3 → 4 → 0 … pause while hovering stage */
     useEffect(() => {
         if (paused) return;
-        const id = window.setInterval(() => {
+
+        return startMotionAwareInterval(() => {
             setActive((prev) => (prev + 1) % stack.length);
         }, 3200);
-        return () => window.clearInterval(id);
     }, [paused]);
 
     const current = stack[active];

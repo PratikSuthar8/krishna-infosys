@@ -148,7 +148,9 @@ export function TechnologyEcosystemSection() {
   const ActiveIcon = domain.icon;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".tech-console-reveal", {
         y: 34,
         opacity: 0,
@@ -160,9 +162,9 @@ export function TechnologyEcosystemSection() {
           once: true,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

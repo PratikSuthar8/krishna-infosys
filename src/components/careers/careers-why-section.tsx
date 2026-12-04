@@ -34,13 +34,16 @@ export function CareersWhySection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".car-why", {
         y: 28, opacity: 0, duration: 0.7, stagger: 0.08, ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

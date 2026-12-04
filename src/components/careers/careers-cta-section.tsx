@@ -13,13 +13,16 @@ export function CareersCtaSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".car-cta", {
         y: 32, opacity: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: ".car-cta", start: "top 88%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

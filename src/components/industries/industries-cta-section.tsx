@@ -28,7 +28,9 @@ export function IndustriesCtaSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".ind-cta-metric", {
                 y: 28,
                 opacity: 0,
@@ -53,9 +55,9 @@ export function IndustriesCtaSection() {
                     once: true,
                 },
             });
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (

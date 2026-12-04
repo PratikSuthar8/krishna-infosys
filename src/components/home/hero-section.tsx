@@ -66,7 +66,9 @@ export function HeroSection() {
   const visualRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(heroRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const timeline = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -162,10 +164,9 @@ export function HeroSection() {
         ease: "power1.out",
         transformOrigin: "50% 50%",
       });
-    }, heroRef);
+    });
 
-    return (
-    ) => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {

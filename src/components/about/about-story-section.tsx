@@ -109,95 +109,104 @@ export function AboutStorySection() {
         const panel = panelRef.current;
         if (!section || !journey || !panel) return;
 
-        const mm = gsap.matchMedia();
+        const motion = gsap.matchMedia(section);
 
-        const ctx = gsap.context((self) => {
-            self.add(() => setupCountUps(section));
+        motion.add("(prefers-reduced-motion: no-preference)", () => {
+          const mm = gsap.matchMedia();
 
-            gsap.from(".story-intro-reveal", {
-                y: 42,
-                opacity: 0,
-                duration: 0.9,
-                stagger: 0.1,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: ".story-intro",
-                    start: "top 82%",
-                    once: true,
-                },
-            });
+          const ctx = gsap.context((self) => {
+              self.add(() => setupCountUps(section));
 
-            gsap.to(".story-orbit", {
-                rotate: 360,
-                duration: 48,
-                repeat: -1,
-                ease: "none",
-                transformOrigin: "50% 50%",
-            });
+              gsap.from(".story-intro-reveal", {
+                  y: 42,
+                  opacity: 0,
+                  duration: 0.9,
+                  stagger: 0.1,
+                  ease: "power3.out",
+                  scrollTrigger: {
+                      trigger: ".story-intro",
+                      start: "top 82%",
+                      once: true,
+                  },
+              });
 
-            mm.add("(min-width: 1024px)", () => {
-                const stageCount = milestones.length;
+              gsap.to(".story-orbit", {
+                  rotate: 360,
+                  duration: 48,
+                  repeat: -1,
+                  ease: "none",
+                  transformOrigin: "50% 50%",
+              });
 
-                const updateStage = (index: number) => {
-                    const next = Math.max(0, Math.min(stageCount - 1, index));
-                    setActiveStage((current) =>
-                        current === next ? current : next
-                    );
-                };
+              mm.add("(min-width: 1024px)", () => {
+                  const stageCount = milestones.length;
 
-                const trigger = ScrollTrigger.create({
-                    trigger: journey,
-                    start: "top top+=118",
-                    end: `+=${stageCount * 320}`,
-                    pin: panel,
-                    pinSpacing: true,
-                    anticipatePin: 1,
-                    scrub: 0.65,
-                    invalidateOnRefresh: true,
-                    onUpdate: (self) => {
-                        const raw = self.progress * stageCount;
-                        const index = Math.min(
-                            stageCount - 1,
-                            Math.floor(raw)
-                        );
-                        updateStage(index);
+                  const updateStage = (index: number) => {
+                      const next = Math.max(0, Math.min(stageCount - 1, index));
+                      setActiveStage((current) =>
+                          current === next ? current : next
+                      );
+                  };
 
-                        gsap.set(progressRef.current, {
-                            scaleX: self.progress,
-                            transformOrigin: "left center",
-                        });
-                    },
-                });
+                  const trigger = ScrollTrigger.create({
+                      trigger: journey,
+                      start: "top top+=118",
+                      end: `+=${stageCount * 320}`,
+                      pin: panel,
+                      pinSpacing: true,
+                      anticipatePin: 1,
+                      scrub: 0.65,
+                      invalidateOnRefresh: true,
+                      onUpdate: (self) => {
+                          const raw = self.progress * stageCount;
+                          const index = Math.min(
+                              stageCount - 1,
+                              Math.floor(raw)
+                          );
+                          updateStage(index);
 
-                return () => {
-                    trigger.kill();
-                };
-            });
+                          const progress = progressRef.current;
+                          if (progress && progress.isConnected) {
+                            gsap.set(progress, {
+                              scaleX: self.progress,
+                              transformOrigin: "left center",
+                            });
+                          }
+                      },
+                  });
 
-            mm.add("(max-width: 1023px)", () => {
-                const cards =
-                    gsap.utils.toArray<HTMLElement>(".mobile-story-card");
+                  return () => {
+                      trigger.kill();
+                  };
+              });
 
-                cards.forEach((card) => {
-                    gsap.from(card, {
-                        y: 34,
-                        opacity: 0,
-                        duration: 0.75,
-                        ease: "power3.out",
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top 86%",
-                            once: true,
-                        },
-                    });
-                });
-            });
-        }, section);
+              mm.add("(max-width: 1023px)", () => {
+                  const cards =
+                      gsap.utils.toArray<HTMLElement>(".mobile-story-card");
 
-        return () => {
-            mm.revert();
-            ctx.revert();
-        };
+                  cards.forEach((card) => {
+                      gsap.from(card, {
+                          y: 34,
+                          opacity: 0,
+                          duration: 0.75,
+                          ease: "power3.out",
+                          scrollTrigger: {
+                              trigger: card,
+                              start: "top 86%",
+                              once: true,
+                          },
+                      });
+                  });
+              });
+          }, section);
+
+          return () => {
+              mm.revert();
+              ctx.revert();
+          };
+        });
+
+        return () => motion.revert();
     }, []);
 
     /* ── stage change micro-animation ── */
@@ -207,7 +216,9 @@ export function AboutStorySection() {
         const copy = copyRef.current;
         if (!number || !icon || !copy) return;
 
-        const ctx = gsap.context(() => {
+        const stageMotion = gsap.matchMedia();
+
+        stageMotion.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.fromTo(
                 number,
                 { y: 22, opacity: 0.12, scale: 0.96 },
@@ -245,7 +256,7 @@ export function AboutStorySection() {
             );
         });
 
-        return () => ctx.revert();
+        return () => stageMotion.revert();
     }, [activeStage]);
 
     const active = milestones[activeStage];
@@ -318,7 +329,7 @@ export function AboutStorySection() {
             </div>
 
             {/* DESKTOP PINNED JOURNEY */}
-            <div ref={journeyRef} className="relative hidden lg:block">
+            <div ref={journeyRef} className="relative hidden lg:block lg:motion-reduce:hidden">
                 <div
                     ref={panelRef}
                     className="relative mx-auto h-[calc(100svh-118px)] min-h-[610px] max-h-[790px] max-w-[1500px] px-12 xl:px-16"
@@ -475,7 +486,7 @@ export function AboutStorySection() {
             </div>
 
             {/* MOBILE / TABLET */}
-            <div className="relative mx-auto max-w-[1500px] px-5 pb-10 sm:px-8 lg:hidden">
+            <div className="relative mx-auto max-w-[1500px] px-5 pb-10 sm:px-8 lg:hidden lg:motion-reduce:block">
                 <div className="mb-7 flex items-center justify-between border-y border-white/[0.08] py-4">
                     <span className="text-[9px] font-semibold uppercase tracking-[0.23em] text-[#f56616]">
                         25+ years of excellence

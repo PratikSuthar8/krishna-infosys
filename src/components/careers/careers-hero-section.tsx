@@ -9,14 +9,17 @@ export function CareersHeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".car-hero-eyebrow", { y: 16, opacity: 0, duration: 0.55 })
         .from(".car-hero-line", { y: 48, opacity: 0, stagger: 0.08, duration: 0.85 }, "-=0.25")
         .from(".car-hero-copy", { y: 18, opacity: 0, duration: 0.55 }, "-=0.35")
         .from(".car-hero-action", { y: 14, opacity: 0, duration: 0.45 }, "-=0.25");
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

@@ -80,7 +80,9 @@ export function CookiesContent() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".legal-reveal", {
                 y: 28,
                 opacity: 0,
@@ -88,8 +90,9 @@ export function CookiesContent() {
                 stagger: 0.05,
                 ease: "power3.out",
             });
-        }, sectionRef);
-        return () => ctx.revert();
+        });
+
+        return () => mm.revert();
     }, []);
 
     return (

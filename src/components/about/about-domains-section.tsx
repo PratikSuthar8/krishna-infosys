@@ -309,11 +309,11 @@ export function AboutDomainsSection() {
                 One delivery model.
               </h2>
               <p className="mt-3 max-w-[38ch] text-[14px] leading-6 text-black/45 sm:text-[15px] sm:leading-7">
-                <span className="lg:hidden">
+                <span className="lg:hidden lg:motion-reduce:inline">
                   Security, communication, AV, networking and automation — one
                   engineering and AMC framework.
                 </span>
-                <span className="hidden lg:inline">
+                <span className="hidden lg:inline lg:motion-reduce:hidden">
                   Scroll to move through security, communication, AV,
                   networking and automation — one engineering and AMC
                   framework.
@@ -321,7 +321,7 @@ export function AboutDomainsSection() {
               </p>
             </div>
 
-            <div className="hidden flex-col items-start gap-2 lg:flex lg:items-end">
+            <div className="hidden flex-col items-start gap-2 lg:flex lg:items-end lg:motion-reduce:hidden">
               <span className="text-[12px] font-semibold tabular-nums tracking-[0.12em] text-black/35">
                 <span className="text-[#f56616]">{domains[active].index}</span>
                 {" / 05"}
@@ -344,7 +344,7 @@ export function AboutDomainsSection() {
         </div>
 
         {/* DESKTOP — horizontal track, full bleed, GSAP moves x */}
-        <div className="mt-8 hidden overflow-hidden motion-reduce:overflow-x-auto lg:block">
+        <div className="mt-8 hidden overflow-hidden lg:block lg:motion-reduce:hidden">
           <div
             ref={trackRef}
             className="flex w-max gap-5 px-12 will-change-transform xl:px-16"
@@ -361,7 +361,7 @@ export function AboutDomainsSection() {
         </div>
 
         {/* MOBILE / TABLET — stacked cards, no pin */}
-        <div className="mx-auto mt-9 grid max-w-[1500px] gap-4 px-5 sm:grid-cols-2 sm:gap-5 sm:px-8 lg:hidden">
+        <div className="mx-auto mt-9 grid max-w-[1500px] gap-4 px-5 sm:grid-cols-2 sm:gap-5 sm:px-8 lg:hidden lg:motion-reduce:grid">
           {domains.map((d) => (
             <DomainCard
               key={d.index}

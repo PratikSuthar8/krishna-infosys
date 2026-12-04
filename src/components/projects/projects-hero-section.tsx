@@ -16,7 +16,9 @@ export function ProjectsHeroSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
             tl.from(".proj-hero-eyebrow", { y: 16, opacity: 0, duration: 0.55 })
@@ -32,9 +34,9 @@ export function ProjectsHeroSection() {
                     { y: 20, opacity: 0, stagger: 0.08, duration: 0.55 },
                     "-=0.25"
                 );
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (

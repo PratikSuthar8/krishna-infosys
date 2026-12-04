@@ -55,7 +55,9 @@ export function SolutionsProcessSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia(sectionRef);
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
             gsap.from(".proc-reveal", {
                 y: 36,
                 opacity: 0,
@@ -93,9 +95,9 @@ export function SolutionsProcessSection() {
                     once: true,
                 },
             });
-        }, sectionRef);
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (

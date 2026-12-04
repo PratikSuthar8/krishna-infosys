@@ -75,16 +75,16 @@ export function ProvenScaleSection() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
+    if (!section) return;
 
-    const initialValues = Array.from(
-      section.querySelectorAll<HTMLElement>("[data-count]"),
-      (number) => ({ number, text: number.textContent }),
-    );
+    const mm = gsap.matchMedia(section);
 
-    const ctx = gsap.context(() => {
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const initialValues = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-count]"),
+        (number) => ({ number, text: number.textContent }),
+      );
+
       gsap.from(".proof-reveal", {
         y: 42,
         opacity: 0,
@@ -168,14 +168,15 @@ export function ProvenScaleSection() {
         ease: "none",
         transformOrigin: "50% 50%",
       });
-    }, section);
 
-    return () => {
-      ctx.revert();
-      for (const { number, text } of initialValues) {
-        number.textContent = text;
-      }
-    };
+      return () => {
+        for (const { number, text } of initialValues) {
+          number.textContent = text;
+        }
+      };
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

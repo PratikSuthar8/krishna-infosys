@@ -16,65 +16,67 @@ gsap.registerPlugin(ScrollTrigger);
 export function setupCountUps(scope: Element, start = "top 86%") {
   if (typeof window === "undefined") return;
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
-  }
+  const mm = gsap.matchMedia(scope);
 
-  const originalValues: {
-    element: HTMLElement;
-    text: string | null;
-  }[] = [];
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const originalValues: {
+      element: HTMLElement;
+      text: string | null;
+    }[] = [];
 
-  scope.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-    const target = Number(el.dataset.count);
-    const decimals = Number(el.dataset.decimals ?? 0);
+    scope.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+      const target = Number(el.dataset.count);
+      const decimals = Number(el.dataset.decimals ?? 0);
 
-    if (
-      !Number.isFinite(target) ||
-      target < 0 ||
-      !Number.isInteger(decimals) ||
-      decimals < 0 ||
-      decimals > 20
-    ) {
-      return;
-    }
+      if (
+        !Number.isFinite(target) ||
+        target < 0 ||
+        !Number.isInteger(decimals) ||
+        decimals < 0 ||
+        decimals > 20
+      ) {
+        return;
+      }
 
-    const format = (value: number) =>
-      decimals > 0
-        ? value.toFixed(decimals)
-        : Math.round(value).toLocaleString("en-IN");
+      const format = (value: number) =>
+        decimals > 0
+          ? value.toFixed(decimals)
+          : Math.round(value).toLocaleString("en-IN");
 
-    originalValues.push({
-      element: el,
-      text: el.textContent,
+      originalValues.push({
+        element: el,
+        text: el.textContent,
+      });
+
+      const counter = { value: 0 };
+
+      gsap.to(counter, {
+        value: target,
+        duration: 1.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start,
+          once: true,
+        },
+        onStart: () => {
+          el.textContent = format(0);
+        },
+        onUpdate: () => {
+          el.textContent = format(counter.value);
+        },
+        onComplete: () => {
+          el.textContent = format(target);
+        },
+      });
     });
 
-    const counter = { value: 0 };
-
-    gsap.to(counter, {
-      value: target,
-      duration: 1.7,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: el,
-        start,
-        once: true,
-      },
-      onStart: () => {
-        el.textContent = format(0);
-      },
-      onUpdate: () => {
-        el.textContent = format(counter.value);
-      },
-      onComplete: () => {
-        el.textContent = format(target);
-      },
-    });
+    return () => {
+      for (const { element, text } of originalValues) {
+        element.textContent = text;
+      }
+    };
   });
 
-  return () => {
-    for (const { element, text } of originalValues) {
-      element.textContent = text;
-    }
-  };
+  return () => mm.revert();
 }

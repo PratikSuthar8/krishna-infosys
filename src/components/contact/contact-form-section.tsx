@@ -37,7 +37,9 @@ export function ContactFormSection() {
   });
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".cf-block", {
         y: 28,
         opacity: 0,
@@ -46,8 +48,9 @@ export function ContactFormSection() {
         ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   const onChange = (

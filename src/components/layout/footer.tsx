@@ -1,5 +1,7 @@
 "use client";
 
+import { getScrollBehavior } from "@/lib/motion-preference";
+
 import Image from "next/image";
 import Link from "next/link";
 import { contact } from "@/lib/contact";
@@ -36,7 +38,7 @@ const legal = [
 export function Footer() {
   const scrollToTop = () => {
     if (typeof window === "undefined") return;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
   };
 
   return (

@@ -15,84 +15,93 @@ export function AboutHeroSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const mm = gsap.matchMedia();
+        const section = sectionRef.current;
+        if (!section) return;
 
-        const ctx = gsap.context(() => {
-            // Slow ambient ring rotation, same as the home hero — skipped for reduced motion.
-            mm.add("(prefers-reduced-motion: no-preference)", () => {
-                gsap.to(".about-hero-orbit", {
-                    rotate: 360,
-                    duration: 60,
-                    repeat: -1,
-                    ease: "none",
-                    transformOrigin: "50% 50%",
+        const motion = gsap.matchMedia(section);
+
+        motion.add("(prefers-reduced-motion: no-preference)", () => {
+            const mm = gsap.matchMedia();
+
+            const ctx = gsap.context(() => {
+                // Slow ambient ring rotation, same as the home hero — skipped for reduced motion.
+                mm.add("(prefers-reduced-motion: no-preference)", () => {
+                    gsap.to(".about-hero-orbit", {
+                        rotate: 360,
+                        duration: 60,
+                        repeat: -1,
+                        ease: "none",
+                        transformOrigin: "50% 50%",
+                    });
                 });
-            });
 
-            const timeline = gsap.timeline({
-                defaults: { ease: "power3.out" },
-            });
+                const timeline = gsap.timeline({
+                    defaults: { ease: "power3.out" },
+                });
 
-            timeline
-                .from(".about-hero-eyebrow", {
-                    y: 18,
-                    opacity: 0,
-                    duration: 0.6,
-                })
-                .from(
-                    ".about-hero-line",
-                    {
-                        y: 72,
+                timeline
+                    .from(".about-hero-eyebrow", {
+                        y: 18,
                         opacity: 0,
-                        rotateX: -10,
-                        stagger: 0.09,
-                        duration: 0.95,
-                    },
-                    "-=0.3"
-                )
-                .from(
-                    ".about-hero-copy",
-                    {
-                        y: 22,
-                        opacity: 0,
-                        duration: 0.7,
-                    },
-                    "-=0.5"
-                )
-                .from(
-                    ".about-hero-meta",
-                    {
-                        y: 16,
-                        opacity: 0,
-                        stagger: 0.08,
-                        duration: 0.55,
-                    },
-                    "-=0.4"
-                )
-                .from(
-                    ".about-hero-action",
-                    {
-                        y: 14,
-                        opacity: 0,
-                        duration: 0.55,
-                    },
-                    "-=0.3"
-                )
-                .from(
-                    ".about-hero-bar",
-                    {
-                        y: 12,
-                        opacity: 0,
-                        duration: 0.5,
-                    },
-                    "-=0.25"
-                );
-        }, sectionRef);
+                        duration: 0.6,
+                    })
+                    .from(
+                        ".about-hero-line",
+                        {
+                            y: 72,
+                            opacity: 0,
+                            rotateX: -10,
+                            stagger: 0.09,
+                            duration: 0.95,
+                        },
+                        "-=0.3"
+                    )
+                    .from(
+                        ".about-hero-copy",
+                        {
+                            y: 22,
+                            opacity: 0,
+                            duration: 0.7,
+                        },
+                        "-=0.5"
+                    )
+                    .from(
+                        ".about-hero-meta",
+                        {
+                            y: 16,
+                            opacity: 0,
+                            stagger: 0.08,
+                            duration: 0.55,
+                        },
+                        "-=0.4"
+                    )
+                    .from(
+                        ".about-hero-action",
+                        {
+                            y: 14,
+                            opacity: 0,
+                            duration: 0.55,
+                        },
+                        "-=0.3"
+                    )
+                    .from(
+                        ".about-hero-bar",
+                        {
+                            y: 12,
+                            opacity: 0,
+                            duration: 0.5,
+                        },
+                        "-=0.25"
+                    );
+            }, sectionRef);
 
-        return () => {
-            mm.revert();
-            ctx.revert();
-        };
+            return () => {
+                mm.revert();
+                ctx.revert();
+            };
+        });
+
+        return () => motion.revert();
     }, []);
 
     return (

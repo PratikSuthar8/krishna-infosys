@@ -10,15 +10,18 @@ export function DomainHero({ domain }: { domain: DomainConfig }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.from(".dom-hero-eyebrow", { y: 16, opacity: 0, duration: 0.55 })
         .from(".dom-hero-line", { y: 56, opacity: 0, stagger: 0.08, duration: 0.9 }, "-=0.25")
         .from(".dom-hero-copy", { y: 18, opacity: 0, duration: 0.6 }, "-=0.4")
         .from(".dom-hero-action", { y: 14, opacity: 0, duration: 0.5 }, "-=0.3")
         .from(".dom-hero-chip", { y: 12, opacity: 0, stagger: 0.05, duration: 0.45 }, "-=0.25");
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

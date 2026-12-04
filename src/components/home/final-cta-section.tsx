@@ -62,7 +62,9 @@ export function FinalCtaSection() {
   const ActiveIcon = activeIntent.icon;
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".final-cta-reveal", {
         y: 34,
         opacity: 0,
@@ -96,9 +98,9 @@ export function FinalCtaSection() {
         ease: "none",
         transformOrigin: "50% 50%",
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

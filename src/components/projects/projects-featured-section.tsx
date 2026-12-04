@@ -14,7 +14,9 @@ export function ProjectsFeaturedSection() {
   const cases = featuredClients.slice(0, 4);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".feat-a", {
         y: 24,
         opacity: 0,
@@ -39,8 +41,9 @@ export function ProjectsFeaturedSection() {
           once: true,
         },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

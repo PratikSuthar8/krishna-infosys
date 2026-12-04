@@ -42,7 +42,9 @@ export function ProjectsIndexSection() {
   }, [sector, system]);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".idx-a", {
         y: 22,
         opacity: 0,
@@ -55,8 +57,9 @@ export function ProjectsIndexSection() {
           once: true,
         },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { STANDARD_MOTION_QUERY } from "@/lib/motion-preference";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,7 +20,9 @@ export function ClientsStripSection() {
         ).slice(0, 12);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add(STANDARD_MOTION_QUERY, () => {
       gsap.from(".cs-a", {
         y: 18,
         opacity: 0,
@@ -32,8 +35,9 @@ export function ClientsStripSection() {
           once: true,
         },
       });
-    }, sectionRef);
-    return () => ctx.revert();
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

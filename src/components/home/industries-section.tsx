@@ -336,7 +336,9 @@ export function IndustriesSection() {
   const [mobileActive, setMobileActive] = useState<number | null>(0);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".industries-heading-reveal", {
         y: 44,
         opacity: 0,
@@ -361,9 +363,9 @@ export function IndustriesSection() {
           once: true,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   const selectDesktopIndustry = (index: number) => {

@@ -64,7 +64,9 @@ export function WhyKrishnaSection() {
   const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia(sectionRef);
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".trust-equation-reveal", {
         y: 42,
         opacity: 0,
@@ -119,9 +121,9 @@ export function WhyKrishnaSection() {
           once: true,
         },
       });
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

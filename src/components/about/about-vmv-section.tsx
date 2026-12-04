@@ -1,5 +1,7 @@
 "use client";
 
+import { getScrollBehavior } from "@/lib/motion-preference";
+
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -131,16 +133,17 @@ export function AboutVmvSection() {
     }
     const panel = panelRef.current;
     if (!panel) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mm = gsap.matchMedia(panel);
 
-    const tween = gsap.fromTo(
-      panel,
-      { y: 18, opacity: 0.35 },
-      { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
-    );
-    return () => {
-      tween.kill();
-    };
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        panel,
+        { y: 18, opacity: 0.35 },
+        { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" },
+      );
+    });
+
+    return () => mm.revert();
   }, [active]);
 
   /* Step buttons: with the pin active, scroll to that step; otherwise just select it. */
@@ -148,7 +151,7 @@ export function AboutVmvSection() {
     const trigger = triggerRef.current;
     if (trigger) {
       const y = trigger.start + (trigger.end - trigger.start) * (i / LAST);
-      window.scrollTo({ top: y, behavior: "smooth" });
+      window.scrollTo({ top: y, behavior: getScrollBehavior() });
       return;
     }
     activeRef.current = i;
@@ -167,7 +170,7 @@ export function AboutVmvSection() {
       className="relative z-10 bg-[#f3f1ec] text-[#171717]"
     >
       {/* DESKTOP — pinned step-through */}
-      <div className="mx-auto hidden min-h-[calc(100svh-72px)] max-w-[1500px] flex-col justify-center px-12 py-14 lg:flex xl:px-16">
+      <div className="mx-auto hidden min-h-[calc(100svh-72px)] max-w-[1500px] flex-col justify-center px-12 py-14 lg:flex xl:px-16 lg:motion-reduce:hidden">
         <div className="grid items-stretch gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] lg:gap-14 xl:gap-20">
           {/* LEFT — editorial + steps */}
           <div className="flex flex-col justify-center">
@@ -325,7 +328,7 @@ export function AboutVmvSection() {
       </div>
 
       {/* MOBILE / TABLET — plain stacked cards: no pin, no scroll animation */}
-      <div className="mx-auto max-w-[1500px] px-5 py-14 sm:px-8 sm:py-20 lg:hidden">
+      <div className="mx-auto max-w-[1500px] px-5 py-14 sm:px-8 sm:py-20 lg:hidden lg:motion-reduce:block">
         <div>
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-[#f56616]" />
