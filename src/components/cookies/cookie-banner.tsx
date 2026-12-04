@@ -190,7 +190,7 @@ export function CookieBanner() {
                                 <span>
                                     <span className="block text-sm font-semibold">Functionality</span>
                                     <span className="mt-0.5 block text-[12px] text-black/45">
-                                        Enhance features and remember UI settings.
+                                        Enable optional features, including the Zensia AI assistant for website enquiries.
                                     </span>
                                 </span>
                                 <input

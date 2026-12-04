@@ -17,7 +17,7 @@ export const COOKIE_PREFS_KEY = "ki_cookie_prefs";
 export const CONSENT_UPDATE_EVENT = "ki-cookie-update";
 export const CONSENT_OPEN_EVENT = "ki-cookie-open";
 
-const CONSENT_VERSION = 2;
+const CONSENT_VERSION = 3;
 const SESSION_DENIAL_KEY = "ki_cookie_session_denied";
 
 export const defaultPreferences: CookiePreferences = {
@@ -145,6 +145,22 @@ export function canReloadWithoutAnalytics(): boolean {
 
   try {
     return readStoredRecord()?.preferences.analytics !== true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Confirm functionality denial will survive a reload
+ * before unloading an initialized third-party widget.
+ */
+export function canReloadWithoutFunctionality(): boolean {
+  if (typeof window === "undefined") return false;
+
+  if (hasSessionDenial()) return true;
+
+  try {
+    return readStoredRecord()?.preferences.functionality !== true;
   } catch {
     return false;
   }
