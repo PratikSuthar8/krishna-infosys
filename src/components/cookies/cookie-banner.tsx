@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-    acceptAll,
+    CONSENT_OPEN_EVENT,
     defaultPreferences,
     readConsent,
-    rejectNonEssential,
+    readPreferences,
     saveConsent,
+    subscribeConsent,
     type CookiePreferences,
 } from "@/lib/cookies";
 import { Settings2, X } from "lucide-react";
@@ -15,31 +16,87 @@ import { Settings2, X } from "lucide-react";
 export function CookieBanner() {
     const [visible, setVisible] = useState(false);
     const [openPrefs, setOpenPrefs] = useState(false);
-    const [prefs, setPrefs] = useState<CookiePreferences>(defaultPreferences);
+    const [prefs, setPrefs] =
+        useState<CookiePreferences>(defaultPreferences);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-        // show only if no prior choice
-        if (!readConsent()) {
-            const t = window.setTimeout(() => setVisible(true), 600);
-            return () => window.clearTimeout(t);
-        }
+        const openManager = () => {
+            setPrefs(readPreferences());
+            setOpenPrefs(true);
+            setError("");
+            setVisible(true);
+        };
+
+        const synchronize = () => {
+            setPrefs(readPreferences());
+            setVisible(!readConsent());
+        };
+
+        const unsubscribe = subscribeConsent(synchronize);
+
+        window.addEventListener(
+            CONSENT_OPEN_EVENT,
+            openManager
+        );
+
+        const timer = window.setTimeout(() => {
+            if (!readConsent()) {
+                setVisible(true);
+            }
+        }, 600);
+
+        return () => {
+            window.clearTimeout(timer);
+            unsubscribe();
+
+            window.removeEventListener(
+                CONSENT_OPEN_EVENT,
+                openManager
+            );
+        };
     }, []);
 
-    const close = () => setVisible(false);
+    const commitPreferences = (
+        next: CookiePreferences
+    ) => {
+        const saved = saveConsent(next);
+
+        if (!saved) {
+            setPrefs({ ...defaultPreferences });
+            setError(
+                "Your browser could not save your cookie choices. " +
+                "Optional analytics will remain disabled where possible. " +
+                "Allow site storage or clear saved site data and try again."
+            );
+            return;
+        }
+
+        setError("");
+        setOpenPrefs(false);
+        setVisible(false);
+    };
 
     const onAcceptAll = () => {
-        acceptAll();
-        close();
+        commitPreferences({
+            necessary: true,
+            preferences: true,
+            functionality: true,
+            analytics: true,
+        });
     };
 
     const onReject = () => {
-        rejectNonEssential();
-        close();
+        commitPreferences({
+            ...defaultPreferences,
+        });
     };
 
     const onSavePrefs = () => {
-        saveConsent({ ...prefs, necessary: true });
-        close();
+        commitPreferences({
+            ...prefs,
+            necessary: true,
+        });
     };
 
     if (!visible) return null;
@@ -91,6 +148,15 @@ export function CookieBanner() {
                         .
                     </p>
 
+                    {error && (
+                        <p
+                            role="alert"
+                            className="mt-4 border border-red-200 bg-red-50 p-3 text-[12px] leading-5 text-red-800"
+                        >
+                            {error}
+                        </p>
+                    )}
+
                     {openPrefs && (
                         <div className="mt-5 space-y-3 border border-black/10 bg-white p-4">
                             <label className="flex items-start justify-between gap-4">
@@ -107,7 +173,7 @@ export function CookieBanner() {
                                 <span>
                                     <span className="block text-sm font-semibold">Preferences</span>
                                     <span className="mt-0.5 block text-[12px] text-black/45">
-                                        Remember choices such as consent status.
+                                        Remember optional display and browsing preferences.
                                     </span>
                                 </span>
                                 <input
@@ -141,7 +207,7 @@ export function CookieBanner() {
                                 <span>
                                     <span className="block text-sm font-semibold">Analytics</span>
                                     <span className="mt-0.5 block text-[12px] text-black/45">
-                                        Help us understand traffic (only if you enable later tools).
+                                        Allow Google Analytics and Microsoft Clarity to measure traffic and website usage.
                                     </span>
                                 </span>
                                 <input

@@ -1,11 +1,12 @@
 "use client";
 
 import { contact } from "@/lib/contact";
+import { openCookiePreferences } from "@/lib/cookies";
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Settings2 } from "lucide-react";
 
 const sections = [
     {
@@ -28,9 +29,9 @@ const sections = [
         title: "3. Types of cookies we use",
         body: [
             "Necessary cookies — required for core operation, security, and remembering your cookie choice. These cannot be switched off via our banner.",
-            "Preference cookies — store choices such as consent status so we do not ask repeatedly in the same browser.",
+            "Preference cookies — remember optional browsing and display choices. Your cookie consent decision is stored separately as an essential preference.",
             "Functionality cookies — support enhanced features and interface behaviour when enabled.",
-            "Analytics cookies — help us understand aggregate traffic and improve the site, only if you enable them and we deploy an analytics tool.",
+            "Analytics technologies — Google Analytics and Microsoft Clarity help us understand traffic, interactions and website usage when analytics consent is granted.",
         ],
     },
     {
@@ -44,15 +45,15 @@ const sections = [
         id: "manage",
         title: "5. Managing cookies",
         body: [
-            "On first visit you can Accept all, Essential only, or Customise categories via the cookie banner. You can clear site data in your browser at any time, which resets consent and may show the banner again.",
-            "Browser settings also allow blocking or deleting cookies. Blocking necessary cookies may affect site functionality.",
+            "On your first visit, you can accept optional categories, choose essential only, or customise your preferences. Use the Manage cookie preferences button on this page at any time to change or withdraw analytics consent.",
+            "Withdrawing analytics consent disables further application analytics events and reloads the website when needed to unload previously initialized analytics scripts. You can also clear stored site data and cookies in your browser.",
         ],
     },
     {
         id: "third",
         title: "6. Third parties",
         body: [
-            "If we enable hosting, analytics, or similar providers, they may set cookies under their own policies when you have consented to the relevant category. We will update this page if additional tools are introduced.",
+            "When analytics consent is granted and the providers are configured, we use Google Analytics for traffic measurement and Microsoft Clarity for website usage analysis, including interaction patterns and session recordings. These providers process information under their respective privacy policies.",
         ],
     },
     {
@@ -67,7 +68,7 @@ const sections = [
         id: "contact",
         title: "8. Contact",
         body: [
-            "Questions about cookies: info@krishnainfosys.com · {contact.phone.display}",
+            `Questions about cookies: ${contact.email.general} · ${contact.phone.display}`,
             "Grievance Officer: Prakash Patel · ceo@krishnainfosys.com",
         ],
     },
@@ -126,6 +127,17 @@ export function CookiesContent() {
                     This policy explains how cookies and similar technologies are used on
                     the Krishna Infosys website.
                 </p>
+
+                <div className="legal-reveal mt-8">
+                    <button
+                        type="button"
+                        onClick={openCookiePreferences}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#171717] px-5 py-3 text-[13px] font-semibold text-white transition-colors hover:bg-[#f56616]"
+                    >
+                        <Settings2 size={16} aria-hidden="true" />
+                        Manage cookie preferences
+                    </button>
+                </div>
 
                 <div className="mt-14 space-y-12">
                     {sections.map((section) => (

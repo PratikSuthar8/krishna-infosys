@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent } from "@/lib/cookies";
+
 export type AnalyticsEvent =
   | "submit_brief"
   | "click_phone"
@@ -8,6 +10,10 @@ declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+
+    clarity?: ((...args: unknown[]) => void) & {
+      q?: unknown[];
+    };
   }
 }
 
@@ -16,9 +22,14 @@ export function trackEvent(
   params?: Record<string, string | number | boolean>,
 ) {
   if (typeof window === "undefined") return;
+
+  if (!hasAnalyticsConsent()) return;
+
+  if (!process.env.NEXT_PUBLIC_GA_ID?.trim()) return;
+
   try {
     window.gtag?.("event", name, params || {});
   } catch {
-    // ignore
+    // Analytics must never interrupt website functionality.
   }
 }
