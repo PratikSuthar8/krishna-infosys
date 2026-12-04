@@ -186,10 +186,10 @@ export function Navbar() {
               onClick={closeMobileMenu}
             >
               <Image
-                src="/brand/logo.png"
+                src="/brand/logo-web.webp"
                 alt="Krishna Infosys"
-                width={1832}
-                height={848}
+                width={480}
+                height={252}
                 sizes="140px"
                 priority
                 className={`h-auto transition-all duration-500 ${
@@ -513,10 +513,10 @@ export function Navbar() {
                   aria-label="Krishna Infosys home"
                 >
                   <Image
-                    src="/brand/logo.png"
+                    src="/brand/logo-web.webp"
                     alt="Krishna Infosys"
-                    width={1832}
-                    height={848}
+                    width={480}
+                    height={252}
                     sizes="124px"
                     className="h-auto w-[112px] sm:w-[124px]"
                   />

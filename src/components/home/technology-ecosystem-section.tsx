@@ -128,16 +128,16 @@ const domains = [
 ];
 
 const oems = [
-  { name: "CP Plus", src: "/brand/oems/cp-plus.jpg" },
-  { name: "Hikvision", src: "/brand/oems/hikvision.jpg" },
-  { name: "Dahua", src: "/brand/oems/dahua.jpg" },
-  { name: "Panasonic", src: "/brand/oems/panasonic.jpg", scale: 2.01 },
-  { name: "Honeywell", src: "/brand/oems/honeywell.gif", scale: 1.1 },
-  { name: "Bosch", src: "/brand/oems/bosch.jpg" },
-  { name: "Matrix", src: "/brand/oems/matrix.jpg" },
-  { name: "eSSL", src: "/brand/oems/essl.jpg" },
-  { name: "HID", src: "/brand/oems/hid.png" },
-  { name: "Pelco", src: "/brand/oems/pelco.jpg" },
+  { name: "CP Plus", src: "/brand/oems/cp-plus.webp", width: 384, height: 131 },
+  { name: "Hikvision", src: "/brand/oems/hikvision.webp", width: 150, height: 58 },
+  { name: "Dahua", src: "/brand/oems/dahua.webp", width: 416, height: 121 },
+  { name: "Panasonic", src: "/brand/oems/panasonic.jpg", width: 225, height: 225, scale: 2.01 },
+  { name: "Honeywell", src: "/brand/oems/honeywell.webp", width: 150, height: 65, scale: 1.1 },
+  { name: "Bosch", src: "/brand/oems/bosch.jpg", width: 427, height: 118 },
+  { name: "Matrix", src: "/brand/oems/matrix.jpg", width: 278, height: 117 },
+  { name: "eSSL", src: "/brand/oems/essl.webp", width: 150, height: 54 },
+  { name: "HID", src: "/brand/oems/hid.webp", width: 104, height: 41 },
+  { name: "Pelco", src: "/brand/oems/pelco.jpg", width: 225, height: 225 },
 ];
 
 export function TechnologyEcosystemSection() {
@@ -454,8 +454,8 @@ export function TechnologyEcosystemSection() {
                     <Image
                       src={oem.src}
                       alt={oem.name}
-                      width={140}
-                      height={48}
+                      width={oem.width}
+                      height={oem.height}
                       className="h-9 w-auto max-w-[120px] hover:cursor-pointer object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
                       style={
                         oem.scale

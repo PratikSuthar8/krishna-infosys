@@ -51,10 +51,10 @@ export function Footer() {
               className="inline-flex rounded-md bg-white px-4 py-2.5"
             >
               <Image
-                src="/brand/logo.png"
+                src="/brand/logo-web.webp"
                 alt="Krishna Infosys"
-                width={1832}
-                height={848}
+                width={480}
+                height={252}
                 sizes="128px"
                 className="h-auto w-[128px]"
               />
