@@ -134,6 +134,7 @@ export function CookieBanner() {
                         use preference, functionality, and analytics cookies. Our Zensia AI assistant loads independently of these choices. See our{" "}
                         <Link
                             href="/privacy"
+                            prefetch={false}
                             className="font-semibold text-[#f56616] underline-offset-2 hover:underline"
                         >
                             Privacy Policy
@@ -141,6 +142,7 @@ export function CookieBanner() {
                         and{" "}
                         <Link
                             href="/cookies"
+                            prefetch={false}
                             className="font-semibold text-[#f56616] underline-offset-2 hover:underline"
                         >
                             Cookie Policy
