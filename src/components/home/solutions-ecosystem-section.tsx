@@ -435,6 +435,7 @@ export function SolutionsEcosystemSection() {
                     strokeDasharray={
                       active === index ? "6 7" : "3 9"
                     }
+                    initial={{ opacity: active === index ? 1 : 0.45 }}
                     animate={{
                       opacity: active === index ? 1 : 0.45,
                     }}
