@@ -12,7 +12,7 @@ import { getPublishedJobs } from "@/lib/content";
 export const metadata: Metadata = buildMetadata({
   title: "Careers at Krishna Infosys | Jobs in Ahmedabad",
   description:
-    "Open roles in projects, engineering, sales and operations at Krishna Infosys, Ahmedabad.",
+    "Explore career opportunities in projects, engineering, sales and operations at Krishna Infosys, Ahmedabad.",
   path: "/careers",
 });
 

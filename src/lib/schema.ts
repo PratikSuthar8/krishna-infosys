@@ -1,6 +1,10 @@
 import { contact } from "@/lib/contact";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 import type { PublicJob } from "@/lib/content";
+import {
+  getVacancyState,
+  isValidJobDate,
+} from "@/lib/job-lifecycle";
 
 const siteUrl = siteConfig.url;
 
@@ -138,19 +142,6 @@ export function siteGraphSchema() {
   };
 }
 
-function isValidJobDate(value?: string): value is string {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return false;
-  }
-
-  const date = new Date(`${value}T00:00:00.000Z`);
-
-  return (
-    !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value
-  );
-}
-
 function escapeJobHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;")
@@ -186,30 +177,14 @@ function jobDescriptionHtml(job: PublicJob): string {
 
 export function jobPostingSchema(job: PublicJob) {
   // Only explicitly confirmed open vacancies qualify for markup.
-  if (job.status !== "open" || !isValidJobDate(job.datePosted)) {
-    return null;
-  }
-
-  // Compare calendar dates using Indian Standard Time.
-  const today = new Date(Date.now() + 330 * 60_000)
-    .toISOString()
-    .slice(0, 10);
-
-  if (job.datePosted > today) {
+  if (
+    getVacancyState(job) !== "open" ||
+    !isValidJobDate(job.datePosted)
+  ) {
     return null;
   }
 
   const validThrough = job.validThrough;
-
-  if (validThrough !== undefined) {
-    if (
-      !isValidJobDate(validThrough) ||
-      validThrough < job.datePosted ||
-      validThrough < today
-    ) {
-      return null;
-    }
-  }
 
   const employmentTypes: Record<string, string> = {
     "full-time": "FULL_TIME",

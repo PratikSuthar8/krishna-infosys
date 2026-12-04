@@ -1,5 +1,14 @@
 import blogData from "@/data/blog-posts.json";
 import jobsData from "@/data/jobs.json";
+import type { Job } from "@/lib/jobs";
+
+import {
+  getJobCalendarDate,
+  getVacancyState,
+  isListedVacancyState,
+  isPublicVacancyState,
+  type VacancyState,
+} from "@/lib/job-lifecycle";
 
 export type PublicPost = {
   slug: string;
@@ -14,23 +23,81 @@ export type PublicPost = {
   body?: string | string[];
 };
 
-export type PublicJob = (typeof jobsData.jobs)[number] & {
-  status?: "open" | "closed" | "draft";
+export type PublicJob = Job & {
+  status?: string;
   datePosted?: string;
   validThrough?: string;
   updatedAt?: string;
 };
 
-// Static content is bundled at build time. No database or API is required.
+export type VacancyEntry = {
+  job: PublicJob;
+  state: VacancyState;
+};
+
+// Static content is bundled at build time.
+// No database or API is required.
+
 export function getPublishedPosts(): PublicPost[] {
   return blogData.posts;
 }
-export function getPublishedPost(slug: string): PublicPost | null {
-  return getPublishedPosts().find((post) => post.slug === slug) ?? null;
+
+export function getPublishedPost(
+  slug: string,
+): PublicPost | null {
+  return (
+    getPublishedPosts().find((post) => post.slug === slug) ??
+    null
+  );
 }
+
+/**
+ * Resolve vacancy states using a consistent calendar date
+ * for the entire dataset.
+ */
+function getVacancyEntries(): VacancyEntry[] {
+  const today = getJobCalendarDate();
+  const jobs: PublicJob[] = jobsData.jobs;
+
+  return jobs.map((job) => ({
+    job,
+    state: getVacancyState(job, today),
+  }));
+}
+
+/**
+ * Active vacancies for listings, sitemap and public JSON.
+ */
 export function getPublishedJobs(): PublicJob[] {
-  return jobsData.jobs;
+  return getVacancyEntries()
+    .filter(({ state }) => isListedVacancyState(state))
+    .map(({ job }) => job);
 }
-export function getPublishedJob(slug: string): PublicJob | null {
-  return getPublishedJobs().find((job) => job.slug === slug) ?? null;
+
+export function getPublishedJob(
+  slug: string,
+): PublicJob | null {
+  return (
+    getPublishedJobs().find((job) => job.slug === slug) ??
+    null
+  );
+}
+
+/**
+ * Public detail pages include active and archived vacancies.
+ * Draft, scheduled and invalid records are excluded.
+ */
+export function getJobDetailEntries(): VacancyEntry[] {
+  return getVacancyEntries().filter(({ state }) =>
+    isPublicVacancyState(state),
+  );
+}
+
+export function getJobDetail(
+  slug: string,
+): VacancyEntry | null {
+  return (
+    getJobDetailEntries().find(({ job }) => job.slug === slug) ??
+    null
+  );
 }
