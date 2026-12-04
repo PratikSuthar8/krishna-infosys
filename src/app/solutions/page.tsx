@@ -5,7 +5,7 @@ import { SolutionsProcessSection } from "@/components/solutions/solutions-proces
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, solutionsOverviewSchema } from "@/lib/schema";
 
 export const metadata: Metadata = buildMetadata({
   title: "ELV & Security Solutions in Ahmedabad",
@@ -23,6 +23,7 @@ export default function SolutionsPage() {
           { name: "Solutions", path: "/solutions" },
         ])}
       />
+      <JsonLd data={solutionsOverviewSchema()} />
       <SolutionsHeroSection />
       <SolutionsDomainsSection />
       <SolutionsIntegrationSection />

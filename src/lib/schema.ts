@@ -1,4 +1,7 @@
 import { contact } from "@/lib/contact";
+import { domains as serviceDomains, type DomainId } from "@/data/domains";
+import { solutionOverview } from "@/data/solution-overview";
+import { amcCoverageModules } from "@/data/amc-coverage";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
 import type { PublicJob } from "@/lib/content";
 import {
@@ -247,27 +250,112 @@ export function articleSchema(post: {
 }
 
 
+const serviceTypes = {
+  "/solutions/security-access":
+    "Security and access control systems integration",
+  "/solutions/communication":
+    "Communication systems integration",
+  "/solutions/audio-visual":
+    "Audio-visual systems integration",
+  "/solutions/networking-data":
+    "Structured cabling and network infrastructure",
+  "/solutions/automation-safety":
+    "Fire alarm and building automation systems integration",
+  "/amc-support":
+    "ELV systems maintenance and technical support",
+} as const;
+
+type ServicePath = keyof typeof serviceTypes;
+
+const serviceDomainIds = {
+  "/solutions/security-access": "security-access",
+  "/solutions/communication": "communication",
+  "/solutions/audio-visual": "audio-visual",
+  "/solutions/networking-data": "networking-data",
+  "/solutions/automation-safety": "automation-safety",
+} as const satisfies Record<Exclude<ServicePath, "/amc-support">, DomainId>;
+
+function getServiceCapabilities(path: ServicePath) {
+  if (path === "/amc-support") {
+    return amcCoverageModules.map((item) => ({
+      name: item.title,
+      description: item.detail,
+      url: absoluteUrl("/amc-support") + "#coverage",
+    }));
+  }
+
+  const domain = serviceDomains[serviceDomainIds[path]];
+  const url = absoluteUrl(path);
+
+  return domain.capabilities.map((item) => ({
+    name: item.title,
+    description: item.summary,
+    url: `${url}#${item.id}`,
+  }));
+}
+
 export function serviceSchema(opts: {
   name: string;
   description: string;
-  path: string;
+  path: ServicePath;
   areaServed?: string;
 }) {
+  const url = absoluteUrl(opts.path);
+  const capabilities = getServiceCapabilities(opts.path);
+
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${url}#service`,
     name: opts.name,
     description: opts.description,
+    serviceType: serviceTypes[opts.path],
     provider: {
       "@type": "LocalBusiness",
-      name: "Krishna Infosys",
+      name: siteConfig.name,
       "@id": `${siteUrl}/#business`,
     },
     areaServed: {
       "@type": "City",
-      name: opts.areaServed || "Ahmedabad",
+      name: opts.areaServed || contact.address.operational.locality,
     },
-    url: absoluteUrl(opts.path),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      "@id": `${url}#service-catalog`,
+      name: `${opts.name} — capabilities`,
+      url: `${url}#${opts.path === "/amc-support" ? "coverage" : "capabilities"}`,
+      itemListElement: capabilities.map((item) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: item.name,
+          description: item.description,
+          url: item.url,
+          provider: {
+            "@id": `${siteUrl}/#business`,
+          },
+        },
+      })),
+    },
+    url,
+  };
+}
+
+export function solutionsOverviewSchema() {
+  const url = absoluteUrl("/solutions");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${url}#domain-list`,
+    name: "ELV solution domains",
+    numberOfItems: solutionOverview.length,
+    itemListElement: solutionOverview.map((domain, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: domain.title,
+      url: `${url}#${domain.id}`,
+    })),
   };
 }
 
