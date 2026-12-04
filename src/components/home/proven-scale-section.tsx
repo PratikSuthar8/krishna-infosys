@@ -64,10 +64,26 @@ const journey = [
   },
 ];
 
+function formatMetricValue(value: number, decimals = 0) {
+  return decimals > 0
+    ? value.toFixed(decimals)
+    : Math.round(value).toLocaleString("en-IN");
+}
+
 export function ProvenScaleSection() {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const initialValues = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-count]"),
+      (number) => ({ number, text: number.textContent }),
+    );
+
     const ctx = gsap.context(() => {
       gsap.from(".proof-reveal", {
         y: 42,
@@ -100,10 +116,10 @@ export function ProvenScaleSection() {
             once: true,
           },
           onUpdate: () => {
-            number.textContent =
-              decimals > 0
-                ? counter.value.toFixed(decimals)
-                : Math.round(counter.value).toLocaleString("en-IN");
+            number.textContent = formatMetricValue(counter.value, decimals);
+          },
+          onComplete: () => {
+            number.textContent = formatMetricValue(target, decimals);
           },
         });
 
@@ -152,9 +168,14 @@ export function ProvenScaleSection() {
         ease: "none",
         transformOrigin: "50% 50%",
       });
-    }, sectionRef);
+    }, section);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      for (const { number, text } of initialValues) {
+        number.textContent = text;
+      }
+    };
   }, []);
 
   return (
@@ -252,6 +273,7 @@ export function ProvenScaleSection() {
         <div className="grid border-b border-black/10 lg:grid-cols-3">
           {metrics.map((metric, index) => {
             const Icon = metric.icon;
+            const displayValue = formatMetricValue(metric.value, metric.decimals);
 
             return (
               <motion.div
@@ -277,7 +299,14 @@ export function ProvenScaleSection() {
                   </span>
                 </div>
 
-                <div className="mt-14 flex items-start tracking-[-0.07em]">
+                <span className="sr-only">
+                  {`${metric.prefix === "<" ? "Less than " : ""}${displayValue}${metric.suffix === "+" ? " plus" : " percent"}`}
+                </span>
+
+                <div
+                  aria-hidden="true"
+                  className="mt-14 flex items-start tracking-[-0.07em]"
+                >
                   {metric.prefix && (
                     <span className="mr-1 mt-2 text-[clamp(2rem,3vw,3.2rem)] font-medium text-[#f56616]">
                       {metric.prefix}
@@ -289,7 +318,7 @@ export function ProvenScaleSection() {
                     data-decimals={metric.decimals ?? 0}
                     className="text-[clamp(4rem,6.5vw,7rem)] font-medium leading-[0.82]"
                   >
-                    0
+                    {displayValue}
                   </span>
 
                   <span className="ml-1 text-[clamp(2.3rem,3.5vw,4rem)] font-medium leading-none text-[#f56616]">
