@@ -76,6 +76,12 @@ html {
   scroll-behavior: auto;
 }
 
+/* Keep native hash navigation clear of the fixed header.
+   Existing component-specific offsets take precedence. */
+:where(main [id]) {
+  scroll-margin-top: 104px;
+}
+
 body {
   margin: 0;
   background: var(--background);

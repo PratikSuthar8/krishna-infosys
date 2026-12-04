@@ -501,7 +501,8 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[100] overflow-y-auto bg-white xl:hidden"
+            data-lenis-prevent
+            className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-white xl:hidden"
           >
             <div className="mx-auto flex min-h-[100dvh] w-full max-w-[1100px] flex-col px-5 sm:px-8 lg:px-10">
               
