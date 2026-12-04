@@ -7,17 +7,26 @@ import {
 } from "@/lib/job-lifecycle";
 
 const siteUrl = siteConfig.url;
+const businessLogo = absoluteUrl("/brand/logo.png");
 
 /**
  * One linked graph for the whole site: Organization + LocalBusiness + WebSite.
  * Rendered once in app/layout.tsx. Other schemas reference these by @id.
  */
 export function siteGraphSchema() {
-  const lines = contact.address.operational.lines;
-  const street = lines.slice(0, -1).join(", ");
+  const office = contact.address.operational;
   const orgId = `${siteUrl}/#organization`;
   const businessId = `${siteUrl}/#business`;
-  const sameAs = [contact.social.instagram, contact.maps.href].filter(Boolean);
+  const sameAs = [contact.social.instagram].filter(Boolean);
+
+  const address = {
+    "@type": "PostalAddress",
+    streetAddress: office.lines.slice(0, -1).join(", "),
+    addressLocality: office.locality,
+    addressRegion: office.region,
+    postalCode: office.postalCode,
+    addressCountry: office.country,
+  };
 
   return {
     "@context": "https://schema.org",
@@ -25,27 +34,15 @@ export function siteGraphSchema() {
       {
         "@type": "Organization",
         "@id": orgId,
-        name: "Krishna Infosys",
+        name: siteConfig.name,
         url: siteUrl,
-        logo: {
-          "@type": "ImageObject",
-          url: `${siteUrl}/icon.png`,
-          width: 512,
-          height: 512,
-        },
+        logo: businessLogo,
         description:
           "ISO 9001:2015 ELV systems integrator in Ahmedabad: CCTV, fire alarm, access control, EPABX, PA, AV, networking and automation — design, installation and AMC since 2001.",
         foundingDate: "2001",
         email: contact.email.general,
         telephone: contact.phone.raw,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: street,
-          addressLocality: "Ahmedabad",
-          addressRegion: "Gujarat",
-          postalCode: "380009",
-          addressCountry: "IN",
-        },
+        address,
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -69,44 +66,21 @@ export function siteGraphSchema() {
       {
         "@type": "LocalBusiness",
         "@id": businessId,
-        name: "Krishna Infosys",
+        name: siteConfig.name,
         parentOrganization: { "@id": orgId },
         description:
           "CCTV installation, fire alarm systems, access control, EPABX/intercom, PA systems, structured cabling and ELV AMC in Ahmedabad, Gujarat.",
         url: siteUrl,
         telephone: contact.phone.raw,
         email: contact.email.general,
-        image: `${siteUrl}/og-default.png`,
-        logo: `${siteUrl}/icon.png`,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: street,
-          addressLocality: "Ahmedabad",
-          addressRegion: "Gujarat",
-          postalCode: "380009",
-          addressCountry: "IN",
-        },
-        geo: {
-          "@type": "GeoCoordinates",
-          // approximate Navrangpura; refine to the exact pin from Google Business Profile
-          latitude: 23.033863,
-          longitude: 72.558563,
-        },
-        hasMap: contact.maps.href,
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "10:30",
-            closes: "18:30",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "10:30",
-            closes: "17:30",
-          },
-        ],
+        logo: businessLogo,
+        address,
+        openingHoursSpecification: contact.hours.schedule.map((period) => ({
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [...period.dayOfWeek],
+          opens: period.opens,
+          closes: period.closes,
+        })),
         areaServed: [
           { "@type": "City", name: "Ahmedabad" },
           { "@type": "City", name: "Gandhinagar" },
@@ -126,14 +100,13 @@ export function siteGraphSchema() {
           "Home automation",
           "ELV annual maintenance contracts",
         ],
-        priceRange: "₹₹",
         sameAs,
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
-        name: "Krishna Infosys",
+        name: siteConfig.name,
         alternateName: ["Krishna Infosys Ahmedabad", "krishnainfosys.com"],
         inLanguage: "en-IN",
         publisher: { "@id": orgId },
@@ -220,9 +193,9 @@ export function jobPostingSchema(job: PublicJob) {
     hiringOrganization: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
-      name: "Krishna Infosys",
+      name: siteConfig.name,
       sameAs: siteUrl,
-      logo: absoluteUrl("/icon.png"),
+      logo: businessLogo,
     },
     jobLocation: {
       "@type": "Place",

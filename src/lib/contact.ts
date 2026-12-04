@@ -23,6 +23,18 @@ export const contact = {
     saturday: "Saturday: 10:30 AM – 5:30 PM",
     sunday: "Sunday: Closed",
     short: "Mon–Fri 10:30–18:30 · Sat 10:30–17:30 · Sun closed",
+    schedule: [
+      {
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "10:30",
+        closes: "18:30",
+      },
+      {
+        dayOfWeek: ["Saturday"],
+        opens: "10:30",
+        closes: "17:30",
+      },
+    ],
   },
   email: {
     general: "info@krishnainfosys.com",
@@ -45,6 +57,10 @@ export const contact = {
         "Ahmedabad – 380009, Gujarat, India",
       ],
       short: "Navrangpura, Ahmedabad – 380009",
+      locality: "Ahmedabad",
+      region: "Gujarat",
+      postalCode: "380009",
+      country: "IN",
     },
     registered: {
       label: "Registered office",
