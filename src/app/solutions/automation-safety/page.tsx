@@ -1,3 +1,4 @@
+import { ServiceLinks } from "@/components/seo/service-links";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { DomainPage } from "@/components/solutions/shared/domain-page";
@@ -28,6 +29,7 @@ export default function Page() {
         ])}
       />
       <DomainPage domainId="automation-safety" />
+      <ServiceLinks domain="automation-safety" />
     </main>
   );
 }

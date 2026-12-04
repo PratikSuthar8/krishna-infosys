@@ -1,3 +1,4 @@
+import { ServiceLinks } from "@/components/seo/service-links";
 import { SolutionsHeroSection } from "@/components/solutions/solutions-hero-section";
 import { SolutionsDomainsSection } from "@/components/solutions/solutions-domains-section";
 import { SolutionsIntegrationSection } from "@/components/solutions/solutions-integration-section";
@@ -28,6 +29,7 @@ export default function SolutionsPage() {
       <SolutionsDomainsSection />
       <SolutionsIntegrationSection />
       <SolutionsProcessSection />
+      <ServiceLinks />
     </main>
   );
 }

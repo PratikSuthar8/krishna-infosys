@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
+import { serviceLandings } from "@/data/service-landings";
 import { getPublishedJobs, getPublishedPosts } from "@/lib/content";
 
 export const dynamic = "force-static";
@@ -19,6 +20,7 @@ type StaticRoute = {
  * Omit lastModified when a reliable date is unavailable.
  */
 const staticRoutes: StaticRoute[] = [
+  ...Object.values(serviceLandings).map((service) => ({ path: service.path })),
 	{ path: "/" },
 	{ path: "/about" },
 	{ path: "/solutions" },

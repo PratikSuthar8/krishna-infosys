@@ -1,3 +1,4 @@
+import { ServiceLinks } from "@/components/seo/service-links";
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
@@ -89,6 +90,7 @@ export default function Home() {
       <WhyKrishnaSection />
       <TechnologyEcosystemSection />
       <FinalCtaSection />
+      <ServiceLinks />
     </main>
   );
 }
