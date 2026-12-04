@@ -199,16 +199,16 @@ export function ProvenScaleSection() {
       {/* Decorative engineering vector */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-44 top-12 hidden h-[460px] w-[460px] rounded-full border border-black/[0.04] lg:block"
+        className="pointer-events-none absolute -right-44 top-12 hidden h-115 w-115 rounded-full border border-black/4 lg:block"
       >
         <div className="proof-orbit absolute inset-12 rounded-full border border-dashed border-[#f56616]/15">
-          <span className="absolute left-1/2 top-[-4px] h-2 w-2 -translate-x-1/2 rounded-full bg-[#f56616]" />
+          <span className="absolute left-1/2 -top-1 h-2 w-2 -translate-x-1/2 rounded-full bg-[#f56616]" />
         </div>
 
-        <div className="absolute inset-28 rounded-full border border-black/[0.05]" />
+        <div className="absolute inset-28 rounded-full border border-black/5" />
 
-        <div className="absolute left-1/2 top-1/2 h-px w-[75%] -translate-x-1/2 bg-black/[0.04]" />
-        <div className="absolute left-1/2 top-1/2 h-[75%] w-px -translate-y-1/2 bg-black/[0.04]" />
+        <div className="absolute left-1/2 top-1/2 h-px w-[75%] -translate-x-1/2 bg-black/4" />
+        <div className="absolute left-1/2 top-1/2 h-[75%] w-px -translate-y-1/2 bg-black/4" />
       </div>
 
       <div className="relative mx-auto max-w-[1500px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28 xl:px-16">
@@ -240,14 +240,14 @@ export function ProvenScaleSection() {
           </div>
 
           <div>
-            <h2 className="proof-reveal max-w-[930px] text-[clamp(3rem,5.4vw,5.9rem)] font-medium leading-[0.93] tracking-[-0.06em]">
+            <h2 className="proof-reveal max-w-232.5 text-[clamp(3rem,5.4vw,5.9rem)] font-medium leading-[0.93] tracking-[-0.06em]">
               Trust isn&apos;t claimed.
               <span className="block text-black/30">
                 It&apos;s accumulated.
               </span>
             </h2>
 
-            <div className="proof-reveal mt-8 grid max-w-[900px] gap-6 border-t border-black/10 pt-7 sm:grid-cols-2">
+            <div className="proof-reveal mt-8 grid max-w-225 gap-6 border-t border-black/10 pt-7 sm:grid-cols-2">
               <p className="text-base leading-7 text-black/60 sm:text-lg sm:leading-8">
                 Since 2001, Krishna Infosys has evolved from servers and
                 networking into an end-to-end ELV turnkey solutions partner.
@@ -284,7 +284,7 @@ export function ProvenScaleSection() {
                   stiffness: 260,
                   damping: 22,
                 }}
-                className={`proof-metric group relative min-h-[310px] py-10 lg:px-9 lg:py-12 ${index !== 0
+                className={`proof-metric group relative min-h-77.5 py-10 lg:px-9 lg:py-12 ${index !== 0
                   ? "border-t border-black/10 lg:border-l lg:border-t-0"
                   : ""
                   }`}
