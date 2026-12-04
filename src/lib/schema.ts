@@ -3,7 +3,11 @@ import { domains as serviceDomains, type DomainId } from "@/data/domains";
 import { solutionOverview } from "@/data/solution-overview";
 import { amcCoverageModules } from "@/data/amc-coverage";
 import { absoluteUrl, siteConfig } from "@/lib/seo";
-import type { PublicJob } from "@/lib/content";
+import type { PublicJob, PublicPost } from "@/lib/content";
+import {
+  getArticleMetrics,
+  validateArticleDates,
+} from "@/lib/article-content";
 import {
   getVacancyState,
   isValidJobDate,
@@ -222,29 +226,43 @@ export function jobPostingSchema(job: PublicJob) {
   };
 }
 
-export function articleSchema(post: {
-  title: string;
-  description: string;
-  date?: string;
-  updated?: string;
-  author?: string;
-  image?: string;
-  slug: string;
-}) {
-  const image = absoluteUrl(post.image || siteConfig.ogImage);
+export function articleSchema(post: PublicPost) {
+  validateArticleDates(post);
+
+  const url = absoluteUrl(`/blog/${post.slug}`);
+  const metrics = getArticleMetrics(post.body);
+  const authorName = post.author?.trim();
+  const image = post.image?.trim();
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
     headline: post.title,
-    description: post.description,
-    image: [image],
-    datePublished: post.date,
-    dateModified: post.updated || post.date,
-    author: post.author
-      ? { "@type": "Person", name: post.author, worksFor: { "@id": `${siteUrl}/#organization` } }
-      : { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Krishna Infosys" },
+    description: post.excerpt || post.title,
+    ...(image ? { image: [absoluteUrl(image)] } : {}),
+    ...(post.date ? { datePublished: post.date } : {}),
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+    ...(post.category ? { articleSection: post.category } : {}),
+    ...(metrics.wordCount ? { wordCount: metrics.wordCount } : {}),
+    ...(metrics.duration ? { timeRequired: metrics.duration } : {}),
+    author: authorName
+      ? {
+          "@type": "Person",
+          name: authorName,
+        }
+      : {
+          "@type": "Organization",
+          "@id": `${siteUrl}/#organization`,
+          name: siteConfig.name,
+          url: siteUrl,
+        },
     publisher: { "@id": `${siteUrl}/#organization` },
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
     inLanguage: "en-IN",
   };
 }

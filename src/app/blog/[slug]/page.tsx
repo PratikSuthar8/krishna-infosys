@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getPublishedPost, getPublishedPosts } from "@/lib/content";
-import { buildMetadata } from "@/lib/seo";
+import { getArticleParagraphs } from "@/lib/article-content";
+import { buildMetadata, siteConfig } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 
@@ -36,21 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function isHtmlBody(body: unknown): body is string {
-  return typeof body === "string" && body.trim().startsWith("<");
-}
-
-function toParagraphs(body: unknown): string[] {
-  if (Array.isArray(body)) return body.map(String).filter(Boolean);
-  if (typeof body === "string" && !body.trim().startsWith("<")) {
-    return body
-      .split(/\n+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-  return [];
-}
-
 function isHeading(block: string) {
   const t = block.trim();
   if (t.length > 90) return false;
@@ -63,25 +49,12 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const paragraphs = toParagraphs(post.body);
-  // The page title is the only <h1>; demote any h1 typed in the editor body.
-  const html = isHtmlBody(post.body)
-    ? post.body.replace(/<h1(\s|>)/gi, "<h2$1").replace(/<\/h1>/gi, "</h2>")
-    : null;
+  const paragraphs = getArticleParagraphs(post.body);
+  const authorName = post.author?.trim() || siteConfig.name;
 
   return (
     <>
-      <JsonLd
-        data={articleSchema({
-          title: post.title,
-          description: post.excerpt || post.title,
-          date: post.date,
-          updated: post.updatedAt,
-          author: post.author,
-          image: post.image,
-          slug: post.slug,
-        })}
-      />
+      <JsonLd data={articleSchema(post)} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Home", path: "/" },
@@ -101,7 +74,16 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-black/35">
           {post.category ? <span>{post.category}</span> : null}
-          {post.date ? <span>{post.date}</span> : null}
+          {post.date ? (
+            <time dateTime={post.date}>{post.date}</time>
+          ) : null}
+          {post.updatedAt ? (
+            <span>
+              Updated{" "}
+              <time dateTime={post.updatedAt}>{post.updatedAt}</time>
+            </span>
+          ) : null}
+          <span>By {authorName}</span>
           {post.readTime ? <span>{post.readTime}</span> : null}
         </div>
 
@@ -116,12 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
         ) : null}
 
         <div className="mt-10 border-t border-black/[0.08] pt-10">
-          {html ? (
-            <div
-              className="blog-article-body text-[15px] leading-8 text-[#3a3a3a] sm:text-[16px]"
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          ) : paragraphs.length === 0 ? (
+          {paragraphs.length === 0 ? (
             <p className="text-[15px] leading-7 text-black/45">
               No content for this article yet.
             </p>

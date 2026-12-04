@@ -1,6 +1,10 @@
 import blogData from "@/data/blog-posts.json";
 import jobsData from "@/data/jobs.json";
 import type { Job } from "@/lib/jobs";
+import {
+  getArticleMetrics,
+  validateArticleDates,
+} from "@/lib/article-content";
 
 import {
   getJobCalendarDate,
@@ -39,7 +43,16 @@ export type VacancyEntry = {
 // No database or API is required.
 
 export function getPublishedPosts(): PublicPost[] {
-  return blogData.posts;
+  const posts: PublicPost[] = blogData.posts;
+
+  return posts.map((post) => {
+    validateArticleDates(post);
+
+    return {
+      ...post,
+      readTime: getArticleMetrics(post.body).readTime,
+    };
+  });
 }
 
 export function getPublishedPost(

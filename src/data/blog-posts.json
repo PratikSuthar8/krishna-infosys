@@ -6,7 +6,7 @@
       "excerpt": "Cameras, readers and speakers only perform when pathways, power and use-cases are fixed first. A practical sequence for project teams.",
       "category": "Engineering",
       "date": "2026-07-18",
-      "readTime": "5 min",
+      "readTime": "1 min",
       "body": [
         "Most ELV issues on site are not product failures \u2014 they are sequencing failures. Teams jump to brand and model before the building's risk zones, cable routes and operational habits are clear.",
         "A reliable sequence is simple: map users and threats, define zones, size the backbone (power + data), then select devices that fit that architecture. Skipping the middle step is how projects inherit rework.",
@@ -20,7 +20,7 @@
       "excerpt": "Preventive visits, response windows and documentation matter more than a logo on a certificate. How to read an AMC schedule.",
       "category": "Support",
       "date": "2026-06-02",
-      "readTime": "4 min",
+      "readTime": "1 min",
       "body": [
         "An annual maintenance contract is only valuable if it changes outcomes: fewer outages, faster recovery, clearer accountability.",
         "Look for defined preventive checklists, response SLAs, spare-part logic and a named escalation path \u2014 not just a quarterly visit promise.",
@@ -34,7 +34,7 @@
       "excerpt": "PoE budgets, category choice and labelling decide whether the next expansion is a day of patching or a week of re-pulls.",
       "category": "Networking",
       "date": "2026-05-12",
-      "readTime": "6 min",
+      "readTime": "1 min",
       "body": [
         "Modern sites rarely run pure IT cabling. Cameras, access panels, WAPs and sometimes AV endpoints share pathways and often share PoE budgets.",
         "Design should start from concurrent load, not from a generic Cat6 count. Undersized power budgets surface later as random camera drops and angry helpdesks.",
