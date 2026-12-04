@@ -30,7 +30,7 @@ const sections = [
         body: [
             "Necessary cookies — required for core operation, security, and remembering your cookie choice. These cannot be switched off via our banner.",
             "Preference cookies — remember optional browsing and display choices. Your cookie consent decision is stored separately as an essential preference.",
-            "Functionality technologies — enable optional website features, including the third-party Zensia AI assistant, when functionality consent is granted.",
+            "Functionality technologies — support optional website features and interface preferences when enabled.",
             "Analytics technologies — Google Analytics and Microsoft Clarity help us understand traffic, interactions and website usage when analytics consent is granted.",
         ],
     },
@@ -46,7 +46,7 @@ const sections = [
         title: "5. Managing cookies",
         body: [
             "On your first visit, you can accept optional categories, choose essential only, or customise your preferences. Use the Manage cookie preferences button on this page at any time to change or withdraw optional analytics and functionality consent.",
-            "Withdrawing optional consent blocks further initialization of the affected tools and reloads the website when needed and when the updated preferences can be retained. You can also clear stored site data and cookies in your browser.",
+            "Withdrawing analytics consent blocks further analytics initialization and reloads the website when needed and when the updated preferences can be retained. You can also clear stored site data and cookies in your browser.",
         ],
     },
     {
@@ -54,15 +54,15 @@ const sections = [
         title: "6. Third parties",
         body: [
             "When analytics consent is granted and the providers are configured, we use Google Analytics for traffic measurement and Microsoft Clarity for website usage analysis, including interaction patterns and session recordings. These providers process information under their respective privacy policies.",
-            "When functionality consent is granted, the Zensia AI assistant may load and process information you provide during an interaction. Please avoid sharing confidential or unnecessary personal information. You can contact us directly without using the assistant.",
-            "Withdrawing functionality consent prevents subsequent widget loading. It does not automatically delete previous conversations or information already processed by the provider.",
+            "The Zensia AI assistant loads independently of optional cookie preferences and may process information you provide during an interaction. Please avoid sharing confidential or unnecessary personal information. You can contact us directly without using the assistant.",
+            "Changing optional cookie preferences does not disable the Zensia AI assistant or automatically delete previous conversations or information already processed by the provider.",
         ],
     },
     {
         id: "legal",
         title: "7. Legal basis & more information",
         body: [
-            "Necessary cookies are used for legitimate operation of the Website. Non-essential cookies are used only with your consent, consistent with our Privacy Policy and applicable Indian law including the DPDP Act, 2023 where relevant.",
+            "Necessary cookies are used for legitimate operation of the Website. Google Analytics and Microsoft Clarity require analytics consent. The Zensia AI assistant loads independently of optional cookie choices. Its own storage and data processing practices may differ.",
             "For personal data practices beyond cookies, see the Privacy Policy. For website terms of use, see Terms & Conditions.",
         ],
     },

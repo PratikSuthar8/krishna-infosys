@@ -131,7 +131,7 @@ export function CookieBanner() {
                 <div className="px-4 pb-3 pt-1 sm:px-6 sm:py-4">
                     <p className="text-[13px] leading-5 text-black/55 sm:text-sm sm:leading-6">
                         Necessary cookies keep the site working. With your choice we may also
-                        use preference, functionality, and analytics cookies. See our{" "}
+                        use preference, functionality, and analytics cookies. Our Zensia AI assistant loads independently of these choices. See our{" "}
                         <Link
                             href="/privacy"
                             className="font-semibold text-[#f56616] underline-offset-2 hover:underline"
@@ -190,7 +190,7 @@ export function CookieBanner() {
                                 <span>
                                     <span className="block text-sm font-semibold">Functionality</span>
                                     <span className="mt-0.5 block text-[12px] text-black/45">
-                                        Enable optional features, including the Zensia AI assistant for website enquiries.
+                                        Enhance optional features and remember interface settings.
                                     </span>
                                 </span>
                                 <input
