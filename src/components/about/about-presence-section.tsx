@@ -52,8 +52,11 @@ export function AboutPresenceSection() {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            setupCountUps(sectionRef.current!, "top 88%");
+        const section = sectionRef.current;
+        if (!section) return;
+
+        const ctx = gsap.context((self) => {
+            self.add(() => setupCountUps(section, "top 88%"));
 
             gsap.from(".presence-reveal", {
                 y: 40,
@@ -161,7 +164,10 @@ export function AboutPresenceSection() {
                             key={item.label}
                             className="presence-metric border border-black/[0.08] bg-white/70 px-5 py-6 backdrop-blur-sm"
                         >
-                            <div className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-0.05em] text-[#171717]">
+                            <span className="sr-only">
+                                {`${item.prefix === "<" ? "Less than " : ""}${item.display}${item.suffix === "+" ? " plus" : " percent"}`}
+                            </span>
+                            <div aria-hidden="true" className="text-[clamp(1.8rem,3vw,2.6rem)] font-semibold tracking-[-0.05em] text-[#171717]">
                                 {item.prefix}
                                 <span data-count={item.value} data-decimals={item.decimals ?? 0}>
                                     {item.display}

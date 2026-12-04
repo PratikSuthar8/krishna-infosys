@@ -4,33 +4,65 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Counts every `[data-count]` element up from 0 when it scrolls into view
- * (same behaviour as the home page "proven scale" numbers).
+ * Animates static business statistics when they enter the viewport.
  *
- * The final number is rendered in the HTML, so the page is correct without JS
- * and for people who prefer reduced motion. Call this inside a `gsap.context()`
- * so the triggers are cleaned up with the section.
+ * Keep the final server-rendered values until the animation starts.
+ * Preserve those values when JavaScript is disabled or reduced motion
+ * is preferred.
+ *
+ * Register the returned cleanup function through gsap.context().add()
+ * so the original text is restored when the animation context reverts.
  */
 export function setupCountUps(scope: Element, start = "top 86%") {
   if (typeof window === "undefined") return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const originalValues: {
+    element: HTMLElement;
+    text: string | null;
+  }[] = [];
 
   scope.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-    const target = Number(el.dataset.count ?? 0);
+    const target = Number(el.dataset.count);
     const decimals = Number(el.dataset.decimals ?? 0);
+
+    if (
+      !Number.isFinite(target) ||
+      target < 0 ||
+      !Number.isInteger(decimals) ||
+      decimals < 0 ||
+      decimals > 20
+    ) {
+      return;
+    }
+
     const format = (value: number) =>
       decimals > 0
         ? value.toFixed(decimals)
         : Math.round(value).toLocaleString("en-IN");
 
+    originalValues.push({
+      element: el,
+      text: el.textContent,
+    });
+
     const counter = { value: 0 };
-    el.textContent = format(0);
 
     gsap.to(counter, {
       value: target,
       duration: 1.7,
       ease: "power3.out",
-      scrollTrigger: { trigger: el, start, once: true },
+      scrollTrigger: {
+        trigger: el,
+        start,
+        once: true,
+      },
+      onStart: () => {
+        el.textContent = format(0);
+      },
       onUpdate: () => {
         el.textContent = format(counter.value);
       },
@@ -39,4 +71,10 @@ export function setupCountUps(scope: Element, start = "top 86%") {
       },
     });
   });
+
+  return () => {
+    for (const { element, text } of originalValues) {
+      element.textContent = text;
+    }
+  };
 }

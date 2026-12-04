@@ -111,8 +111,8 @@ export function AboutStorySection() {
 
         const mm = gsap.matchMedia();
 
-        const ctx = gsap.context(() => {
-            setupCountUps(section);
+        const ctx = gsap.context((self) => {
+            self.add(() => setupCountUps(section));
 
             gsap.from(".story-intro-reveal", {
                 y: 42,
@@ -547,7 +547,10 @@ export function AboutStorySection() {
                         { value: 1.5, display: "1.5", decimals: 1, prefix: "<", suffix: "%", label: "Complaint ratio" },
                     ].map((item) => (
                         <div key={item.label} className="border-l border-white/10 pl-5">
-                            <div className="text-2xl font-semibold tracking-[-0.04em] text-[#f56616]">
+                            <span className="sr-only">
+                                {`${item.prefix === "<" ? "Less than " : ""}${item.display}${item.suffix === "+" ? " plus" : " percent"}`}
+                            </span>
+                            <div aria-hidden="true" className="text-2xl font-semibold tracking-[-0.04em] text-[#f56616]">
                                 {item.prefix}
                                 <span data-count={item.value} data-decimals={item.decimals ?? 0}>
                                     {item.display}
