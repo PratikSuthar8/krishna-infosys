@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "normalize:export": "node scripts/normalize-rsc-export.mjs",
+    "postbuild": "npm run normalize:export"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
