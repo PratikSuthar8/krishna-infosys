@@ -51,7 +51,7 @@ export function AmcFaqSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center gap-3">
-          <Link
+          <Link data-analytics-event="amc_enquiry"
             href="/contact"
             className="inline-flex h-12 items-center justify-center rounded-full bg-[#171717] px-6 text-[13px] font-semibold text-white! transition-colors hover:bg-[#f56616]"
           >

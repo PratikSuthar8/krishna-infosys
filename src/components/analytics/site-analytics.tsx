@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { installConversionTracking } from "@/lib/conversion-tracking";
 import {
   canReloadWithoutAnalytics,
   hasAnalyticsConsent,
@@ -216,7 +217,13 @@ export function SiteAnalytics() {
 
     synchronizeAnalytics();
 
-    return unsubscribe;
+    const removeConversionTracking =
+      installConversionTracking();
+
+    return () => {
+      removeConversionTracking();
+      unsubscribe();
+    };
   }, []);
 
   return null;

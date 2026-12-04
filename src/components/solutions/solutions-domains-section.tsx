@@ -246,7 +246,7 @@ export function SolutionsDomainsSection() {
                                             </p>
 
                                             <div className="chap-reveal mt-8">
-                                                <Link
+                                                <Link data-analytics-event="service_enquiry"
                                                     href="/contact"
                                                     className="group inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-white transition-colors hover:text-[#f56616]"
                                                 >

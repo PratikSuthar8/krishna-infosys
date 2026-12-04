@@ -5,6 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { contact } from "@/lib/contact";
+import {
+  getBriefInterest,
+  trackEvent,
+} from "@/lib/analytics";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,6 +68,11 @@ export function ContactFormSection() {
       form.message,
     ].join("\n");
     const subject = encodeURIComponent(`Project enquiry: ${form.interest}`);
+    trackEvent("submit_brief", {
+      location: "contact_form",
+      interest: getBriefInterest(form.interest),
+    });
+
     window.location.href = `mailto:${contact.email.general}?subject=${subject}&body=${encodeURIComponent(body)}`;
     setStatus("draft");
   };
@@ -126,7 +135,7 @@ export function ContactFormSection() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-4">
+              <form onSubmit={onSubmit} data-clarity-mask="true" className="space-y-4">
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block">

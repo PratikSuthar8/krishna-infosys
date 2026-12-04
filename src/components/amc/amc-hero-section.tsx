@@ -99,7 +99,7 @@ export function AmcHeroSection() {
                             whileHover={{ y: -2 }}
                             whileTap={{ scale: 0.98 }}
                         >
-                            <Link
+                            <Link data-analytics-event="amc_enquiry"
                                 href="/contact"
                                 className="group inline-flex h-14 items-center justify-center gap-4 rounded-full border border-[#171717] !bg-[#171717] px-7 !text-sm !font-semibold !text-white transition-all duration-300 hover:!border-[#f56616] hover:!bg-[#f56616] hover:!text-white"                        >
                                 <span>Discuss AMC coverage</span>

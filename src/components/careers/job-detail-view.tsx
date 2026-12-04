@@ -170,7 +170,7 @@ export function JobDetailView({
               <p className="mt-3 text-sm leading-6 text-white/55">
                 Email HR with your details and attach your resume manually before sending.
               </p>
-              <a href={applyHref}
+              <a data-analytics-event="career_apply" href={applyHref}
                 className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#f56616] px-5 py-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-[#171717]"
               >
                 Email your application

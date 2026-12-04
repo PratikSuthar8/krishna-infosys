@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: Props) {
           >
             More articles
           </Link>
-          <Link
+          <Link data-analytics-event="blog_enquiry"
             href="/contact"
             className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-5 py-2.5 text-[13px] font-semibold text-white! hover:bg-[#f56620] transition-colors duration-300"
           >

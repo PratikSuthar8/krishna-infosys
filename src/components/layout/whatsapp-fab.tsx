@@ -1,7 +1,6 @@
 "use client";
 
 import { contact } from "@/lib/contact";
-import { trackEvent } from "@/lib/analytics";
 
 function WhatsAppIcon({ size = 28 }: { size?: number }) {
   return (
@@ -28,7 +27,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      onClick={() => trackEvent("click_whatsapp", { location: "fab" })}
+      data-analytics-location="fab"
       className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
     >
       <WhatsAppIcon size={28} />
